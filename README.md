@@ -28,7 +28,7 @@ but consumers do not need to update the design pack just because
 FaceTheory ships a new release.
 
 ```bash
-export THEORY_CLOUD_DESIGN_VERSION=2.2.0-rc.7 # x-release-please-version
+export THEORY_CLOUD_DESIGN_VERSION=2.2.0 # x-release-please-version
 
 npm install --save-exact \
   "https://github.com/theory-cloud/theory-cloud-design/releases/download/v${THEORY_CLOUD_DESIGN_VERSION}/theory-cloud-design-${THEORY_CLOUD_DESIGN_VERSION}.tgz"
@@ -38,7 +38,7 @@ FaceTheory-based applications still pin FaceTheory directly because
 their shell primitives live there:
 
 ```bash
-export THEORY_CLOUD_FACETHEORY_VERSION=5.2.0
+export THEORY_CLOUD_FACETHEORY_VERSION=5.3.0
 
 npm install --save-exact \
   "https://github.com/theory-cloud/FaceTheory/releases/download/v${THEORY_CLOUD_FACETHEORY_VERSION}/theory-cloud-facetheory-${THEORY_CLOUD_FACETHEORY_VERSION}.tgz"
