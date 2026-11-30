@@ -1,8 +1,8 @@
 # Evidence and rubric
 
-This repository has one rubric entry point and one record. `make rubric` runs
-every gate locally and writes the records under `evidence/`; CI runs only the
-verification, on pull requests to `staging`.
+This repository has one rubric entry point and one record set. `make rubric`
+runs every gate locally and writes the records under `evidence/`; CI runs only
+the verification, on pull requests to `staging`.
 
 ## What "passing" means
 
@@ -23,7 +23,8 @@ verification, on pull requests to `staging`.
 | `raster` | `assets/`, `scripts/build-assets.py`, `scripts/requirements.txt` | `python3 scripts/build-assets.py`, `git diff --exit-code -- assets/` | `linux-arm64` |
 | `checks` | `ts/` | `npm ci`, `npm run check` (`typecheck` + `typecheck:facetheory`) | `linux-arm64` |
 | `package` | `ts/`, `assets/` | `npm run build`, `npm pack --dry-run` | `linux-arm64` |
-| `rubric` | `**` | none; composes `raster`, `checks` and `package` | `linux-arm64` |
+| `projection` | `scripts/evidence/` | `python3 scripts/evidence/check-release-notes-projection.py` | `linux-arm64` |
+| `rubric` | `**` | none; composes `raster`, `checks`, `package` and `projection` | `linux-arm64` |
 
 The npm commands run with `ts/` as their working directory, matching the
 Makefile.
@@ -31,6 +32,43 @@ Makefile.
 `rubric` is the catch-all gate. Its scope is every tracked path, so an edit to
 the evidence tooling, the registry, a workflow or this document stales it and
 forces a fresh local run. It is the gate CI verifies.
+
+## The release-notes class
+
+A premain → staging back-merge carries release-please output, and it must be a
+release-only change. `VERSION`, the README version example and the two `ts/`
+package files are only version stamps, so the release-only projection folds the
+version literal in them. A changelog is not: every release appends a whole
+generated prose section that no version substitution can fold, so the catch-all
+gate staled on every back-merge and each one needed a records commit.
+
+The registry's `releaseNotes` class closes that gap for exactly the release
+history, and nothing else:
+
+| Path | Projection |
+| --- | --- |
+| `CHANGELOG.md` | presence and mode only; release history prose that no gate reads contributes no bytes |
+| `.release-please-manifest.json` | canonicalized JSON, then each semver-shaped version value becomes one token |
+| `.release-please-manifest.premain.json` | same; it carries the prerelease track the `VERSION` literal does not name |
+
+What keeps the class from hiding anything:
+
+- It is an exact-path allowlist with no prefixes and no patterns, and
+  `load_registry` refuses a member that is not also declared `releaseOnly`. The
+  class narrows the release projection; it never mutes a product input.
+- Every path outside it keeps the treatment it had, so a real edit to `README.md`
+  (release-only but not release-notes) or to any product input still stales the
+  records that bind it.
+- A manifest keeps its keys, its structure and every non-version value bound, and
+  a repeated key or an unparseable document is a hard error rather than a
+  projection, so both fail closed.
+- The registry is inside the catch-all gate's scope, so adding a path stales the
+  `rubric` record and has to be re-collected in the pull request that adds it.
+- The `projection` gate runs `check-release-notes-projection.py`, which fails if
+  the class is removed or weakened: dropping `CHANGELOG.md` fails the release
+  transform, dropping a manifest fails the canonicalization assertions, and
+  removing the class fails outright. Deleting the class therefore cannot land
+  green.
 
 ## Producing a record
 
@@ -56,6 +94,13 @@ Then:
 
 ```bash
 make verify-evidence   # what CI runs
+```
+
+The `projection` gate's check is also runnable on its own; it is pure Python and
+touches no network:
+
+```bash
+python3 scripts/evidence/check-release-notes-projection.py --verbose
 ```
 
 ## Changing the gate set
