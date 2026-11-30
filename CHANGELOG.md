@@ -7,6 +7,20 @@ Conventional Commits on the `staging → premain → main` branch flow.
 Do not hand-edit released sections; add a Conventional Commit and let
 the release pipeline populate the next entry.
 
+## [2.2.0-rc.9](https://github.com/theory-cloud/theory-cloud-design/compare/v2.2.0-rc.8...v2.2.0-rc.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* **evidence:** project the release-notes class so a back-merge is release-only ([79c6c37](https://github.com/theory-cloud/theory-cloud-design/commit/79c6c37ca478796e7a3efc49c9dbf196be18951f))
+* **evidence:** project the release-notes class so a back-merge is release-only ([ba18e55](https://github.com/theory-cloud/theory-cloud-design/commit/ba18e55fbbd5704ad308c20d01b6606d4b33cac6))
+* **evidence:** re-collect after normalizing the new check's file mode ([2c54e32](https://github.com/theory-cloud/theory-cloud-design/commit/2c54e3291941842a01b038ab1bb8fdb63ee86ea9))
+* **evidence:** re-collect the records the release-notes projection stales ([e871690](https://github.com/theory-cloud/theory-cloud-design/commit/e871690db9c4f0112ff2dac8dfab9ba0f17331b3))
+* **evidence:** re-collect the rubric record the premain release output stales ([df32555](https://github.com/theory-cloud/theory-cloud-design/commit/df32555639f3dc05984e883c25e41100cbefae56))
+* **release:** back-merge premain into staging after the [#108](https://github.com/theory-cloud/theory-cloud-design/issues/108) promotion ([05f75f2](https://github.com/theory-cloud/theory-cloud-design/commit/05f75f2fede2fe53a58132e0629ab583b368479c))
+* **release:** back-merge premain into staging after the [#108](https://github.com/theory-cloud/theory-cloud-design/issues/108) promotion ([b3677e2](https://github.com/theory-cloud/theory-cloud-design/commit/b3677e2239d4d0455dca902111ee1f0d6063e6be))
+* **release:** promote staging to premain with the release-notes evidence class ([2f31e29](https://github.com/theory-cloud/theory-cloud-design/commit/2f31e294731bddf123faffdf7aadc9a682856678))
+
 ## [2.2.0-rc.8](https://github.com/theory-cloud/theory-cloud-design/compare/v2.2.0-rc.7...v2.2.0-rc.8) (2026-11-30)
 
 
