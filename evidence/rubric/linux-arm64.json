@@ -15,6 +15,11 @@
       "digest": "sha256:ba8cba53a5739fa05bf0dd296386ab5c54a82aa659aa59c49b050139e6c05e77",
       "gate": "package",
       "profile": "linux-arm64"
+    },
+    {
+      "digest": "sha256:df0f85fcff00d1212efc582f2d84fafbe377e5800512f6ab9909de2baebe75e8",
+      "gate": "projection",
+      "profile": "linux-arm64"
     }
   ],
   "description": "Catch-all gate: the full local gate set for the staging pull request. Its scope is every tracked path, so an edit to the evidence tooling, the registry, the workflows or this repository's documentation stales the record and forces a fresh local run. It executes no command of its own; it composes the records of the gates it depends on.",
@@ -35,26 +40,26 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-30T04:24:22Z",
+  "recordedAt": "2026-11-30T05:15:36Z",
   "releaseOnly": {
-    "digest": "sha256:032ff1cad4489aa0b44c2c313a6747890b9a7c2aae545e62986095d2d16a043e",
+    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
-    "normalizedDigest": "sha256:be48983eced0dbaefd881c3c58f234c493124c4817744d6a3c09115f0b1fcc5e",
-    "version": "2.2.0"
+    "normalizedDigest": "sha256:981ca187f34868e818d92af4e49ae8818d408c3f60b927f401ca6185987a4e71",
+    "version": "2.2.0-rc.8"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:b03508e17e619be0c55b67d06e538248ab0ff0a7841cafbb79fcaf16dac27abd",
-    "fileCount": 57,
+    "digest": "sha256:f5a94ba40f4be6c9c954b9680cdb654a89fd031bb203db0d2c14ea38f5204056",
+    "fileCount": 58,
     "paths": [
       "**"
     ],
     "version": 1
   },
   "source": {
-    "digest": "sha256:693284fb85858e223af4412b0e921c4566cad059a699cd0d444c239cd984441e",
-    "fileCount": 50
+    "digest": "sha256:c89c812ec2369f730379c5722da6be5c3f25b5e8b066d5555f71d3734d22aef7",
+    "fileCount": 51
   },
   "verdict": "PASS"
 }
