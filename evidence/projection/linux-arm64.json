@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/evidence/check-release-notes-projection.py"
+      ],
+      "durationSeconds": 0.108,
+      "executed": true,
+      "exitCode": 0,
+      "finishedAt": "2026-11-30T05:15:36Z",
+      "id": "release-notes-projection",
+      "inputsDigest": "sha256:2d723da893248fd447bbfed3abced1fb93441d0901e2b28b1046bba06aa93693",
+      "startedAt": "2026-11-30T05:15:36Z"
+    }
+  ],
+  "consumed": [],
+  "description": "Projection gate: proves what a record may stop binding. It builds a synthetic tree shaped like this repository's release surfaces, synthesizes one record per approved gate from this registry's command set, and drives the verifier: a synthetic release transform (version bump in VERSION, README and both package files, a new changelog section, both release-please manifests bumped) must leave every record applicable -- the catch-all rubric record included -- with no re-collection, while a prose edit outside the release-notes class, a structural manifest edit, a product source edit and a product asset edit must each stale exactly the records that bind them. It executes no gate command and reads only the evidence tooling and this registry.",
+  "environment": {
+    "libcairo": "1.16.0",
+    "node": "v24.22.3",
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "python": "3.11.2"
+  },
+  "gate": "projection",
+  "kind": "source",
+  "producer": {
+    "registry": "validation-gates.json",
+    "tool": "scripts/evidence/validation_evidence.py"
+  },
+  "profile": "linux-arm64",
+  "reason": "",
+  "recordedAt": "2026-11-30T05:15:36Z",
+  "releaseOnly": {
+    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
+    "fileCount": 7,
+    "normalizedDigest": "sha256:981ca187f34868e818d92af4e49ae8818d408c3f60b927f401ca6185987a4e71",
+    "version": "2.2.0-rc.8"
+  },
+  "reviews": [],
+  "schemaVersion": 1,
+  "scope": {
+    "digest": "sha256:df0f85fcff00d1212efc582f2d84fafbe377e5800512f6ab9909de2baebe75e8",
+    "fileCount": 7,
+    "paths": [
+      "scripts/evidence/"
+    ],
+    "version": 1
+  },
+  "source": {
+    "digest": "sha256:c89c812ec2369f730379c5722da6be5c3f25b5e8b066d5555f71d3734d22aef7",
+    "fileCount": 51
+  },
+  "verdict": "PASS"
+}
