@@ -7,6 +7,31 @@ Conventional Commits on the `staging → premain → main` branch flow.
 Do not hand-edit released sections; add a Conventional Commit and let
 the release pipeline populate the next entry.
 
+## [2.2.0-rc.8](https://github.com/theory-cloud/theory-cloud-design/compare/v2.2.0-rc.7...v2.2.0-rc.8) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** move the FaceTheory pin to v5.3.0 ([89f80dc](https://github.com/theory-cloud/theory-cloud-design/commit/89f80dc036cf5ccfdb78e6b75ab6d820259ae5b1))
+* **deps:** move the FaceTheory pin to v5.3.0 ([2278cdf](https://github.com/theory-cloud/theory-cloud-design/commit/2278cdffef888a742d9464b2b1c3a34f6629fb1e))
+* **deps:** move to FaceTheory 5.3.1 ([7f7c164](https://github.com/theory-cloud/theory-cloud-design/commit/7f7c1641c9a0ddc7bfdb064e777e6d68ca3b9450))
+* **deps:** move to FaceTheory 5.3.1 ([d4c07c6](https://github.com/theory-cloud/theory-cloud-design/commit/d4c07c61869c3c5e42e75d77105dcef078f3bf66))
+* **evidence:** re-collect the records the FaceTheory 5.3.1 pin stales ([72aa4a1](https://github.com/theory-cloud/theory-cloud-design/commit/72aa4a14efd4f735e2f2a12cbf0039a91fb6c1c6))
+* **evidence:** refresh the records the FaceTheory 5.3.0 pin stales ([d339ded](https://github.com/theory-cloud/theory-cloud-design/commit/d339ded56132044a854fb672fdd9d46471858ad0))
+* **release:** back-merge main 2.2.0 into staging ([ed0dc47](https://github.com/theory-cloud/theory-cloud-design/commit/ed0dc471582767d91ea4c1d7a8fac3601dce656f))
+* **release:** back-merge main 2.2.0 into staging ([060018b](https://github.com/theory-cloud/theory-cloud-design/commit/060018b39178c0036b95b118e1bba7184067c086))
+* **release:** back-merge premain into staging after the framework promotion ([836901c](https://github.com/theory-cloud/theory-cloud-design/commit/836901cb0e97f5cad9c0a829782f70a0414814df))
+* **release:** promote staging 89f80dc0 to premain (FaceTheory 5.3.0) ([8d64c36](https://github.com/theory-cloud/theory-cloud-design/commit/8d64c3697f492b5efdfce155ecd4800a8d9bdc81))
+* **release:** promote staging to premain with FaceTheory 5.3.1 ([330b0eb](https://github.com/theory-cloud/theory-cloud-design/commit/330b0ebd72818747d36c1b8e887082cb30ca3174))
+
+
+### Maintenance
+
+* ignore materialized Vibe host config (.vibe/) ([eed925f](https://github.com/theory-cloud/theory-cloud-design/commit/eed925f60e813cf04d3316968cbefd4868c68c49))
+* ignore materialized Vibe host config (.vibe/) ([7c23648](https://github.com/theory-cloud/theory-cloud-design/commit/7c23648928b2c647a123d2e7e48de767264c9bb9))
+* **main:** release 2.2.0 ([22c14c1](https://github.com/theory-cloud/theory-cloud-design/commit/22c14c1a4d5b6f86e208834635221d19dc2a5661))
+* **main:** release 2.2.0 ([e09179c](https://github.com/theory-cloud/theory-cloud-design/commit/e09179c34cdf02e17424131bda61da56030f3b07))
+
 ## [2.2.0](https://github.com/theory-cloud/theory-cloud-design/compare/v2.1.9...v2.2.0) (2026-11-18)
 
 
