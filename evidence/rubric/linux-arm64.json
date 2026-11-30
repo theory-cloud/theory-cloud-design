@@ -17,7 +17,7 @@
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:20cd58cf5d92aaa7259be9d1df9decef6674dfc18460bc89515ec25bb30d5d0f",
+      "digest": "sha256:df0f85fcff00d1212efc582f2d84fafbe377e5800512f6ab9909de2baebe75e8",
       "gate": "projection",
       "profile": "linux-arm64"
     }
@@ -40,7 +40,7 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-30T05:13:20Z",
+  "recordedAt": "2026-11-30T05:15:36Z",
   "releaseOnly": {
     "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
@@ -50,7 +50,7 @@
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:f55af87be46b08e644eb617555a605c3436a8e8625d6f1d5d8fe4b7efbae484b",
+    "digest": "sha256:f5a94ba40f4be6c9c954b9680cdb654a89fd031bb203db0d2c14ea38f5204056",
     "fileCount": 58,
     "paths": [
       "**"
@@ -58,7 +58,7 @@
     "version": 1
   },
   "source": {
-    "digest": "sha256:5741c4a528da589dd97af03293a00108a1f17dca0366e1ccc558aa47bfae0925",
+    "digest": "sha256:c89c812ec2369f730379c5722da6be5c3f25b5e8b066d5555f71d3734d22aef7",
     "fileCount": 51
   },
   "verdict": "PASS"

@@ -5,13 +5,13 @@
         "python3",
         "scripts/evidence/check-release-notes-projection.py"
       ],
-      "durationSeconds": 0.303,
+      "durationSeconds": 0.108,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-30T05:13:20Z",
+      "finishedAt": "2026-11-30T05:15:36Z",
       "id": "release-notes-projection",
-      "inputsDigest": "sha256:32931e9704ce4c4aef654207a031caca5defe4db659c63ec8356b9e21858dd64",
-      "startedAt": "2026-11-30T05:13:20Z"
+      "inputsDigest": "sha256:2d723da893248fd447bbfed3abced1fb93441d0901e2b28b1046bba06aa93693",
+      "startedAt": "2026-11-30T05:15:36Z"
     }
   ],
   "consumed": [],
@@ -33,7 +33,7 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-30T05:13:20Z",
+  "recordedAt": "2026-11-30T05:15:36Z",
   "releaseOnly": {
     "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
@@ -43,7 +43,7 @@
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:20cd58cf5d92aaa7259be9d1df9decef6674dfc18460bc89515ec25bb30d5d0f",
+    "digest": "sha256:df0f85fcff00d1212efc582f2d84fafbe377e5800512f6ab9909de2baebe75e8",
     "fileCount": 7,
     "paths": [
       "scripts/evidence/"
@@ -51,7 +51,7 @@
     "version": 1
   },
   "source": {
-    "digest": "sha256:5741c4a528da589dd97af03293a00108a1f17dca0366e1ccc558aa47bfae0925",
+    "digest": "sha256:c89c812ec2369f730379c5722da6be5c3f25b5e8b066d5555f71d3734d22aef7",
     "fileCount": 51
   },
   "verdict": "PASS"
