@@ -7,12 +7,12 @@
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:e62b054f3fb104981809fad5fe6d2b6dd6b02bf786f44a194a19c565eea670e2",
+      "digest": "sha256:ba58a4f11f4c549af6a72d13b269e032a841532d80a6018869a0b4631378a986",
       "gate": "checks",
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:0b74078c3d23808c308b9a46d98fd8e77cd5eb3a2e003a91619b7ab9274623a6",
+      "digest": "sha256:ba8cba53a5739fa05bf0dd296386ab5c54a82aa659aa59c49b050139e6c05e77",
       "gate": "package",
       "profile": "linux-arm64"
     }
@@ -35,17 +35,17 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-29T20:28:27Z",
+  "recordedAt": "2026-11-30T04:24:22Z",
   "releaseOnly": {
-    "digest": "sha256:cd4c3142c06b34d422ff9dc359c728268cc471f36cf315cd12d923913487c32c",
+    "digest": "sha256:032ff1cad4489aa0b44c2c313a6747890b9a7c2aae545e62986095d2d16a043e",
     "fileCount": 7,
-    "normalizedDigest": "sha256:596373b364b20cb1e3f0e3278a8c08992f49ac039b11a1e577d1f5ef25b5d618",
+    "normalizedDigest": "sha256:be48983eced0dbaefd881c3c58f234c493124c4817744d6a3c09115f0b1fcc5e",
     "version": "2.2.0"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:5583e48b9879eee000110d9e6e4a6b6d1e7a7e5808b0979b7669f802298add51",
+    "digest": "sha256:b03508e17e619be0c55b67d06e538248ab0ff0a7841cafbb79fcaf16dac27abd",
     "fileCount": 57,
     "paths": [
       "**"
