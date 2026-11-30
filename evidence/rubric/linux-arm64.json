@@ -35,17 +35,17 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-30T04:24:22Z",
+  "recordedAt": "2026-11-30T05:03:29Z",
   "releaseOnly": {
-    "digest": "sha256:032ff1cad4489aa0b44c2c313a6747890b9a7c2aae545e62986095d2d16a043e",
+    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
-    "normalizedDigest": "sha256:be48983eced0dbaefd881c3c58f234c493124c4817744d6a3c09115f0b1fcc5e",
-    "version": "2.2.0"
+    "normalizedDigest": "sha256:737532b06399585a84d5d6f54e1480ccdd27a7cb7cc46b38a358a9f4b8299dd9",
+    "version": "2.2.0-rc.8"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:b03508e17e619be0c55b67d06e538248ab0ff0a7841cafbb79fcaf16dac27abd",
+    "digest": "sha256:d1462e2151edeb5997bd6187d76ce2bb59b5adb4f9d8b990718838a67706cc88",
     "fileCount": 57,
     "paths": [
       "**"
