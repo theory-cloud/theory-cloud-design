@@ -7,13 +7,13 @@
         "build"
       ],
       "cwd": "ts",
-      "durationSeconds": 0.29,
+      "durationSeconds": 0.381,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-29T20:28:26Z",
+      "finishedAt": "2026-11-30T04:24:21Z",
       "id": "build",
-      "inputsDigest": "sha256:d032c9dd4371dfaf84ce23c733cad1b09d37954744568f757afdd6b54d45697d",
-      "startedAt": "2026-11-29T20:28:26Z"
+      "inputsDigest": "sha256:0850aed7d9dcb5edbefaf12a05f12b51df1bfe5b97fd47af1c4d037ce050da2b",
+      "startedAt": "2026-11-30T04:24:21Z"
     },
     {
       "argv": [
@@ -22,13 +22,13 @@
         "--dry-run"
       ],
       "cwd": "ts",
-      "durationSeconds": 0.486,
+      "durationSeconds": 0.856,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-29T20:28:27Z",
+      "finishedAt": "2026-11-30T04:24:22Z",
       "id": "pack",
-      "inputsDigest": "sha256:34c8012884368b5dd6d45338c2805e9fa4740a08ab1b4d910d17ad6da9a252e3",
-      "startedAt": "2026-11-29T20:28:26Z"
+      "inputsDigest": "sha256:0ea3b3d2b3a728a5684a67b6b48ea1bd348adf17b9b96bd941123b5dff49e49f",
+      "startedAt": "2026-11-30T04:24:21Z"
     }
   ],
   "consumed": [],
@@ -50,17 +50,17 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-29T20:28:27Z",
+  "recordedAt": "2026-11-30T04:24:22Z",
   "releaseOnly": {
-    "digest": "sha256:cd4c3142c06b34d422ff9dc359c728268cc471f36cf315cd12d923913487c32c",
+    "digest": "sha256:032ff1cad4489aa0b44c2c313a6747890b9a7c2aae545e62986095d2d16a043e",
     "fileCount": 7,
-    "normalizedDigest": "sha256:596373b364b20cb1e3f0e3278a8c08992f49ac039b11a1e577d1f5ef25b5d618",
+    "normalizedDigest": "sha256:be48983eced0dbaefd881c3c58f234c493124c4817744d6a3c09115f0b1fcc5e",
     "version": "2.2.0"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:0b74078c3d23808c308b9a46d98fd8e77cd5eb3a2e003a91619b7ab9274623a6",
+    "digest": "sha256:ba8cba53a5739fa05bf0dd296386ab5c54a82aa659aa59c49b050139e6c05e77",
     "fileCount": 28,
     "paths": [
       "ts/",
