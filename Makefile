@@ -6,6 +6,10 @@
 
 .PHONY: help install build typecheck check clean assets pack rubric rubric-force verify-evidence
 
+# The directory the non-destructive targets work in. `clean` does not read it:
+# it deletes build outputs, so its target comes from the checkout the script
+# lives in rather than from a variable a caller can override. See
+# scripts/clean-ts-build.sh.
 TS_DIR := ts
 
 help:
@@ -16,7 +20,7 @@ help:
 	@echo "  typecheck       — tsc --noEmit"
 	@echo "  check           — typecheck + the FaceTheory StitchTokenSet contract typecheck"
 	@echo "  pack            — npm pack --dry-run inside ts/"
-	@echo "  clean           — remove ts/dist and ts/node_modules"
+	@echo "  clean           — remove ts/dist and ts/node_modules of this checkout only"
 	@echo "  rubric          — produce the evidence records in the pinned Linux producer"
 	@echo "  rubric-force    — re-execute every gate even when a record already applies"
 	@echo "  verify-evidence — verify the committed records (what CI runs)"
@@ -39,8 +43,12 @@ check:
 pack:
 	cd $(TS_DIR) && npm pack --dry-run
 
+# Deleting build outputs is the one target here that removes state, so it takes
+# its target from the checkout scripts/clean-ts-build.sh lives in: the paths are
+# resolved and proved inside ts/ before anything is removed, and an overridden
+# $(TS_DIR) cannot move the delete outside this checkout.
 clean:
-	cd $(TS_DIR) && npm run clean && rm -rf node_modules
+	scripts/clean-ts-build.sh
 
 # The evidence record is produced in the pinned Linux producer, never on the
 # macOS host: the favicon ICO frames are zlib-compressed and only the Linux
