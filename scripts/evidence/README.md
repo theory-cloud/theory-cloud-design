@@ -24,7 +24,8 @@ the verification, on pull requests to `staging`.
 | `checks` | `ts/` | `npm ci`, `npm run check` (`typecheck` + `typecheck:facetheory`) | `linux-arm64` |
 | `package` | `ts/`, `assets/` | `npm run build`, `npm pack --dry-run` | `linux-arm64` |
 | `projection` | `scripts/evidence/` | `python3 scripts/evidence/check-release-notes-projection.py` | `linux-arm64` |
-| `rubric` | `**` | none; composes `raster`, `checks`, `package` and `projection` | `linux-arm64` |
+| `cleanup-safety` | `Makefile`, `scripts/check-cleanup-safety.py`, `scripts/clean-ts-build.sh`, `scripts/evidence/`, `ts/scripts/` | `python3 scripts/check-cleanup-safety.py` | `linux-arm64` |
+| `rubric` | `**` | none; composes `raster`, `checks`, `package`, `projection` and `cleanup-safety` | `linux-arm64` |
 
 The npm commands run with `ts/` as their working directory, matching the
 Makefile.
@@ -69,6 +70,34 @@ What keeps the class from hiding anything:
   transform, dropping a manifest fails the canonicalization assertions, and
   removing the class fails outright. Deleting the class therefore cannot land
   green.
+
+## Cleanup safety
+
+Two paths in this repository delete state: `make clean` (via
+`scripts/clean-ts-build.sh`) and the asset staging step (`ts/scripts/copy-assets.mjs`,
+which clears `ts/dist/assets` before copying). Both used to compute the target
+from a value that could point outside the checkout — a caller-overridable
+`$(TS_DIR)`, and a gitignored `ts/dist` that a symlink can redirect — so
+`make TS_DIR=/somewhere clean` deleted a `node_modules` outside the checkout and
+a symlinked `ts/dist` pointed the staging delete at whatever the link named.
+
+Both now resolve their target and prove it before use: the checkout is the
+script's own location, never `$PWD` and never a variable; every path is proved
+to resolve strictly inside `ts/`; a symlinked `ts/`, `ts/dist` or `ts/node_modules`
+is refused; and a refusal exits non-zero having removed nothing.
+
+`cleanup-safety` is the gate that keeps that true, and it is written to stay
+safe when it is deliberately run against pre-fix source: each case runs the real
+scripts inside a fresh per-case sandbox with `HOME`, the temp directory and every
+writable path redirected into that case, so unsafe source deletes a sandbox
+sentinel and fails the assertion instead of reaching the host. It also proves the
+projection check's workspace removal stays inside its own `mkdtemp` leaf. It
+needs `make`, `node` and `git`, which the producer installs.
+
+Any new path that deletes state belongs in this gate with the same shape: an
+owned root derived from the file's own location, a resolved target proved to sit
+strictly inside it, a refusal instead of a silent skip, and a sentinel outside
+the intended deletion root.
 
 ## Producing a record
 

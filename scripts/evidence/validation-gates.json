@@ -163,6 +163,31 @@
         }
       ]
     },
+    "cleanup-safety": {
+      "kind": "source",
+      "description": "Cleanup-safety gate: proves every executable path that deletes state removes only this checkout's own build output. `make clean` used to take its directory from the caller-overridable $(TS_DIR), and the asset staging step deleted a path joined onto a gitignored ts/dist that a symlink can redirect. Each case runs the real scripts inside a fresh per-case sandbox with HOME and the temp directory redirected into that case, so the same check stays safe when it is deliberately run against pre-fix source: an unsafe script deletes a case sentinel and the assertion fails instead of reaching the host. It uses no network and executes no gate command.",
+      "profiles": [
+        "linux-arm64"
+      ],
+      "paths": [
+        "Makefile",
+        "scripts/check-cleanup-safety.py",
+        "scripts/clean-ts-build.sh",
+        "scripts/evidence/check-release-notes-projection.py",
+        "scripts/evidence/validation-gates.json",
+        "scripts/evidence/validation_evidence.py",
+        "ts/scripts/"
+      ],
+      "commands": [
+        {
+          "id": "cleanup-safety",
+          "argv": [
+            "python3",
+            "scripts/check-cleanup-safety.py"
+          ]
+        }
+      ]
+    },
     "rubric": {
       "kind": "source",
       "description": "Catch-all gate: the full local gate set for the staging pull request. Its scope is every tracked path, so an edit to the evidence tooling, the registry, the workflows or this repository's documentation stales the record and forces a fresh local run. It executes no command of its own; it composes the records of the gates it depends on.",
@@ -176,7 +201,8 @@
         "raster",
         "checks",
         "package",
-        "projection"
+        "projection",
+        "cleanup-safety"
       ],
       "commands": []
     }
