@@ -1,0 +1,64 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/check-cleanup-safety.py"
+      ],
+      "durationSeconds": 0.228,
+      "executed": true,
+      "exitCode": 0,
+      "finishedAt": "2026-12-07T19:25:15Z",
+      "id": "cleanup-safety",
+      "inputsDigest": "sha256:51b6a8e042312535b969e0a02d7aecb72caf3dbd2ce4a3869669471e1ebb2b2c",
+      "startedAt": "2026-12-07T19:25:14Z"
+    }
+  ],
+  "consumed": [],
+  "description": "Cleanup-safety gate: proves every executable path that deletes state removes only this checkout's own build output. `make clean` used to take its directory from the caller-overridable $(TS_DIR), and the asset staging step deleted a path joined onto a gitignored ts/dist that a symlink can redirect. Each case runs the real scripts inside a fresh per-case sandbox with HOME and the temp directory redirected into that case, so the same check stays safe when it is deliberately run against pre-fix source: an unsafe script deletes a case sentinel and the assertion fails instead of reaching the host. It uses no network and executes no gate command.",
+  "environment": {
+    "libcairo": "1.16.0",
+    "node": "v24.22.3",
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "python": "3.11.2"
+  },
+  "gate": "cleanup-safety",
+  "kind": "source",
+  "producer": {
+    "registry": "validation-gates.json",
+    "tool": "scripts/evidence/validation_evidence.py"
+  },
+  "profile": "linux-arm64",
+  "reason": "",
+  "recordedAt": "2026-12-07T19:25:15Z",
+  "releaseOnly": {
+    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
+    "fileCount": 7,
+    "normalizedDigest": "sha256:981ca187f34868e818d92af4e49ae8818d408c3f60b927f401ca6185987a4e71",
+    "version": "2.2.0-rc.8"
+  },
+  "reviews": [],
+  "schemaVersion": 1,
+  "scope": {
+    "digest": "sha256:d0bfb3620780eae43a802f8c071d212a6d5e747559c64d2c9dc9d096288924a0",
+    "fileCount": 7,
+    "paths": [
+      "Makefile",
+      "scripts/check-cleanup-safety.py",
+      "scripts/clean-ts-build.sh",
+      "scripts/evidence/check-release-notes-projection.py",
+      "scripts/evidence/validation-gates.json",
+      "scripts/evidence/validation_evidence.py",
+      "ts/scripts/"
+    ],
+    "version": 1
+  },
+  "source": {
+    "digest": "sha256:be40a93eb7195ecd0a5496c7d354edd05cb647201fca056cc4d084385bbb5915",
+    "fileCount": 53
+  },
+  "verdict": "PASS"
+}
