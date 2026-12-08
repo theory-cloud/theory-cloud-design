@@ -5,13 +5,13 @@
         "python3",
         "scripts/check-cleanup-safety.py"
       ],
-      "durationSeconds": 0.228,
+      "durationSeconds": 0.196,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-12-07T19:25:15Z",
+      "finishedAt": "2026-12-08T10:56:30Z",
       "id": "cleanup-safety",
-      "inputsDigest": "sha256:51b6a8e042312535b969e0a02d7aecb72caf3dbd2ce4a3869669471e1ebb2b2c",
-      "startedAt": "2026-12-07T19:25:14Z"
+      "inputsDigest": "sha256:38b57a720e7a51a23f1e02393d2d5af535dd271e3d857361c2110b059e2425e0",
+      "startedAt": "2026-12-08T10:56:29Z"
     }
   ],
   "consumed": [],
@@ -33,7 +33,7 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-12-07T19:25:15Z",
+  "recordedAt": "2026-12-08T10:56:30Z",
   "releaseOnly": {
     "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
@@ -43,7 +43,7 @@
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:d0bfb3620780eae43a802f8c071d212a6d5e747559c64d2c9dc9d096288924a0",
+    "digest": "sha256:3590881541ade5015db537cee5b8a62d553550762ede258134795bb8d59b622f",
     "fileCount": 7,
     "paths": [
       "Makefile",
@@ -57,8 +57,8 @@
     "version": 1
   },
   "source": {
-    "digest": "sha256:be40a93eb7195ecd0a5496c7d354edd05cb647201fca056cc4d084385bbb5915",
-    "fileCount": 53
+    "digest": "sha256:3a29d48f57f85d512f376274d297e8fb24069c455572b7abb68f4a8aaa5fb794",
+    "fileCount": 54
   },
   "verdict": "PASS"
 }

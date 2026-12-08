@@ -188,6 +188,25 @@
         }
       ]
     },
+    "shell-portability": {
+      "kind": "source",
+      "description": "Shell-portability gate: proves the evidence gate verifier runs on bash 3.2, the macOS /bin/bash, as well as bash 5. On 3.2 an empty array is unset under `set -u`, so the verifier's optional `--profile` argv aborted the run, and the EXIT trap handed that abort to the shell as status 0: the verifier printed a portability error and then reported the gate as verified. A dangling option value reached the same masked abort through `shift`. The script now expands its optional argv only through the guarded form, refuses a shell under its floor by name, and fails closed so a fatal error cannot be read as success. Each case drives the real script with zero, one and two optional words, compares the status and the `validation-evidence: FAIL` line with a direct verifier call, and proves the shell-floor block by extracting it from the script's own source and running it against a table of version pairs. Every interpreter the environment provides is exercised and named, so a host without bash 3.x reports that class as unproved rather than implying it: nothing is downloaded and no interpreter is assumed. It executes no gate command and uses no network.",
+      "profiles": [
+        "linux-arm64"
+      ],
+      "paths": [
+        "scripts/"
+      ],
+      "commands": [
+        {
+          "id": "shell-portability",
+          "argv": [
+            "python3",
+            "scripts/evidence/check-shell-portability.py"
+          ]
+        }
+      ]
+    },
     "rubric": {
       "kind": "source",
       "description": "Catch-all gate: the full local gate set for the staging pull request. Its scope is every tracked path, so an edit to the evidence tooling, the registry, the workflows or this repository's documentation stales the record and forces a fresh local run. It executes no command of its own; it composes the records of the gates it depends on.",
@@ -202,7 +221,8 @@
         "checks",
         "package",
         "projection",
-        "cleanup-safety"
+        "cleanup-safety",
+        "shell-portability"
       ],
       "commands": []
     }

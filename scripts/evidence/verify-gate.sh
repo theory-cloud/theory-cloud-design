@@ -14,10 +14,33 @@
 # contributions arrive through a pre-arranged branch negotiated with CODEOWNERS,
 # and a code owner carries the change into staging with local evidence.
 #
+# Shell floor: bash 3.2, the macOS /bin/bash, through bash 5.x. This script uses
+# only what those shells share -- `[[ ]]`, arrays and `${BASH_SOURCE[0]}` -- and
+# it never expands an optional array unguarded, because bash 3.2 treats an empty
+# array as unset under `set -u`: `${args[@]}` aborted the whole run, and the EXIT
+# trap handed that abort to the shell as status 0, so the verifier printed a
+# portability error and then reported the gate as verified. A shell below the
+# floor is now refused by name, and every case here is proved on the interpreters
+# the environment provides by scripts/evidence/check-shell-portability.py.
+#
 # Exit codes: 0 the record applies to this tree; 1 no applicable record.
 #
 # Usage: scripts/evidence/verify-gate.sh --gate <gate-id> [--profile <id>]
 set -euo pipefail
+
+# --- shell floor: bash 3.2 (macOS /bin/bash) ---------------------------------
+# scripts/evidence/check-shell-portability.py extracts this block and proves it
+# against a table of version pairs, so the refusal below is tested rather than
+# assumed. It runs before anything reads the tree: a shell under the floor is
+# named here instead of failing later with an unbound-variable error.
+shell_major="${BASH_VERSINFO[0]:-0}"
+shell_minor="${BASH_VERSINFO[1]:-0}"
+if [[ "${shell_major}" -lt 3 ]] ||
+  { [[ "${shell_major}" -eq 3 ]] && [[ "${shell_minor}" -lt 2 ]]; }; then
+  echo "verify-gate: FAIL (bash 3.2 or newer is required; this is ${BASH_VERSION:-an unnamed shell})" >&2
+  exit 1
+fi
+# --- end shell floor ---------------------------------------------------------
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${repo_root}"
@@ -27,11 +50,19 @@ profile=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --gate)
-      gate="${2:-}"
+      if [[ $# -lt 2 ]]; then
+        echo "verify-gate: FAIL (--gate needs a value)" >&2
+        exit 1
+      fi
+      gate="$2"
       shift 2
       ;;
     --profile)
-      profile="${2:-}"
+      if [[ $# -lt 2 ]]; then
+        echo "verify-gate: FAIL (--profile needs a value)" >&2
+        exit 1
+      fi
+      profile="$2"
       shift 2
       ;;
     --help|-h)
@@ -56,9 +87,14 @@ if [[ -z "${gate}" ]]; then
   exit 1
 fi
 
-profile_args=()
+# The optional argv is expanded only through the guarded form below. On bash 3.2
+# an empty array is unset under `set -u`, so `${forward_args[@]+"${forward_args[@]}"}`
+# contributes no words instead of aborting the run; with one pair it contributes
+# both words. The words keep their boundaries, so a profile value with a space or
+# a glob character reaches the verifier as one argument.
+forward_args=()
 if [[ -n "${profile}" ]]; then
-  profile_args=(--profile "${profile}")
+  forward_args=(--profile "${profile}")
 fi
 
 summary_line() {
@@ -68,12 +104,28 @@ summary_line() {
 }
 
 verify_stderr="$(mktemp)"
-trap 'rm -f "${verify_stderr}"' EXIT
 
-if python3 scripts/evidence/validation_evidence.py verify --gate "${gate}" "${profile_args[@]}" 2>"${verify_stderr}"; then
+# Fail closed. bash 3.2 hands a `set -u` or `set -e` abort to an EXIT trap with
+# status 0, so a trap that simply returns the status it was given turns a fatal
+# error into a passing gate. Until an outcome is decided this script reports
+# failure, and only the verified path sets verify_status to 0.
+verify_status=1
+
+finish() {
+  local status=$?
+  rm -f -- "${verify_stderr}"
+  if [[ "${status}" -ne 0 ]]; then
+    exit "${status}"
+  fi
+  exit "${verify_status}"
+}
+trap finish EXIT
+
+if python3 scripts/evidence/validation_evidence.py verify --gate "${gate}" ${forward_args[@]+"${forward_args[@]}"} 2>"${verify_stderr}"; then
   cat "${verify_stderr}" >&2 || true
   echo "gate ${gate}: evidence-verified (no command executed in this run)"
   summary_line "- \`${gate}\`: evidence-verified from the reviewed local record (not executed in this run)"
+  verify_status=0
   exit 0
 fi
 
