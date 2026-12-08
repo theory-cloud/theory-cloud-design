@@ -17,13 +17,18 @@
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:28641a4698e80ca2b15e30bc10025b77ca23fd10d95df7d157ccfb4d707a1b11",
+      "digest": "sha256:514f22e62ef1a13235327e2757a1e7721053136869563b5ee0a00347086d37b1",
       "gate": "projection",
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:d0bfb3620780eae43a802f8c071d212a6d5e747559c64d2c9dc9d096288924a0",
+      "digest": "sha256:3590881541ade5015db537cee5b8a62d553550762ede258134795bb8d59b622f",
       "gate": "cleanup-safety",
+      "profile": "linux-arm64"
+    },
+    {
+      "digest": "sha256:9b11ea575aa8832943a382ddf99d6ad8db37c70787ebcce90520badaf8d096b3",
+      "gate": "shell-portability",
       "profile": "linux-arm64"
     }
   ],
@@ -45,7 +50,7 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-12-07T19:25:15Z",
+  "recordedAt": "2026-12-08T10:56:30Z",
   "releaseOnly": {
     "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
@@ -55,16 +60,16 @@
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:64ddfe8d6a5ad27e96cde525905d30d1a52a0026fe562c5b794e4e3f65f397e3",
-    "fileCount": 60,
+    "digest": "sha256:716ce347a337639e9ca88ca4d303c65597fa53ba70a60c22a76960686522fbd6",
+    "fileCount": 61,
     "paths": [
       "**"
     ],
     "version": 1
   },
   "source": {
-    "digest": "sha256:be40a93eb7195ecd0a5496c7d354edd05cb647201fca056cc4d084385bbb5915",
-    "fileCount": 53
+    "digest": "sha256:3a29d48f57f85d512f376274d297e8fb24069c455572b7abb68f4a8aaa5fb794",
+    "fileCount": 54
   },
   "verdict": "PASS"
 }

@@ -1,0 +1,58 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "scripts/evidence/check-shell-portability.py"
+      ],
+      "durationSeconds": 0.391,
+      "executed": true,
+      "exitCode": 0,
+      "finishedAt": "2026-12-08T10:56:30Z",
+      "id": "shell-portability",
+      "inputsDigest": "sha256:c8643e016889584af543cffe62be5bbd266394ec0879f71cd725da9c98befbe6",
+      "startedAt": "2026-12-08T10:56:30Z"
+    }
+  ],
+  "consumed": [],
+  "description": "Shell-portability gate: proves the evidence gate verifier runs on bash 3.2, the macOS /bin/bash, as well as bash 5. On 3.2 an empty array is unset under `set -u`, so the verifier's optional `--profile` argv aborted the run, and the EXIT trap handed that abort to the shell as status 0: the verifier printed a portability error and then reported the gate as verified. A dangling option value reached the same masked abort through `shift`. The script now expands its optional argv only through the guarded form, refuses a shell under its floor by name, and fails closed so a fatal error cannot be read as success. Each case drives the real script with zero, one and two optional words, compares the status and the `validation-evidence: FAIL` line with a direct verifier call, and proves the shell-floor block by extracting it from the script's own source and running it against a table of version pairs. Every interpreter the environment provides is exercised and named, so a host without bash 3.x reports that class as unproved rather than implying it: nothing is downloaded and no interpreter is assumed. It executes no gate command and uses no network.",
+  "environment": {
+    "libcairo": "1.16.0",
+    "node": "v24.22.3",
+    "platform": {
+      "arch": "aarch64",
+      "os": "linux"
+    },
+    "python": "3.11.2"
+  },
+  "gate": "shell-portability",
+  "kind": "source",
+  "producer": {
+    "registry": "validation-gates.json",
+    "tool": "scripts/evidence/validation_evidence.py"
+  },
+  "profile": "linux-arm64",
+  "reason": "",
+  "recordedAt": "2026-12-08T10:56:30Z",
+  "releaseOnly": {
+    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
+    "fileCount": 7,
+    "normalizedDigest": "sha256:981ca187f34868e818d92af4e49ae8818d408c3f60b927f401ca6185987a4e71",
+    "version": "2.2.0-rc.8"
+  },
+  "reviews": [],
+  "schemaVersion": 1,
+  "scope": {
+    "digest": "sha256:9b11ea575aa8832943a382ddf99d6ad8db37c70787ebcce90520badaf8d096b3",
+    "fileCount": 13,
+    "paths": [
+      "scripts/"
+    ],
+    "version": 1
+  },
+  "source": {
+    "digest": "sha256:3a29d48f57f85d512f376274d297e8fb24069c455572b7abb68f4a8aaa5fb794",
+    "fileCount": 54
+  },
+  "verdict": "PASS"
+}
