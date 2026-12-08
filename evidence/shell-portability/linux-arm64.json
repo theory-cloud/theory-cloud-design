@@ -5,13 +5,13 @@
         "python3",
         "scripts/evidence/check-shell-portability.py"
       ],
-      "durationSeconds": 0.391,
+      "durationSeconds": 0.419,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-12-08T10:56:30Z",
+      "finishedAt": "2026-12-08T10:58:44Z",
       "id": "shell-portability",
-      "inputsDigest": "sha256:c8643e016889584af543cffe62be5bbd266394ec0879f71cd725da9c98befbe6",
-      "startedAt": "2026-12-08T10:56:30Z"
+      "inputsDigest": "sha256:2956cf681eb735e614f6273bd9d85407bdf9806c52754dd930d8ad5a537fb5f2",
+      "startedAt": "2026-12-08T10:58:43Z"
     }
   ],
   "consumed": [],
@@ -33,7 +33,7 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-12-08T10:56:30Z",
+  "recordedAt": "2026-12-08T10:58:44Z",
   "releaseOnly": {
     "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
     "fileCount": 7,
@@ -43,7 +43,7 @@
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:9b11ea575aa8832943a382ddf99d6ad8db37c70787ebcce90520badaf8d096b3",
+    "digest": "sha256:c8cb613fb6ee6f8ef140c5f95be133a7a01e921cdbf8d1aee5faf87e2313a2ee",
     "fileCount": 13,
     "paths": [
       "scripts/"
@@ -51,7 +51,7 @@
     "version": 1
   },
   "source": {
-    "digest": "sha256:3a29d48f57f85d512f376274d297e8fb24069c455572b7abb68f4a8aaa5fb794",
+    "digest": "sha256:63ad54de4f7326e239586bc52a4ec3a26b951beb118ddbf155454e92c414f37b",
     "fileCount": 54
   },
   "verdict": "PASS"
