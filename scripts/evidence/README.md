@@ -25,7 +25,8 @@ the verification, on pull requests to `staging`.
 | `package` | `ts/`, `assets/` | `npm run build`, `npm pack --dry-run` | `linux-arm64` |
 | `projection` | `scripts/evidence/` | `python3 scripts/evidence/check-release-notes-projection.py` | `linux-arm64` |
 | `cleanup-safety` | `Makefile`, `scripts/check-cleanup-safety.py`, `scripts/clean-ts-build.sh`, `scripts/evidence/`, `ts/scripts/` | `python3 scripts/check-cleanup-safety.py` | `linux-arm64` |
-| `rubric` | `**` | none; composes `raster`, `checks`, `package`, `projection` and `cleanup-safety` | `linux-arm64` |
+| `shell-portability` | `scripts/` | `python3 scripts/evidence/check-shell-portability.py` | `linux-arm64` |
+| `rubric` | `**` | none; composes `raster`, `checks`, `package`, `projection`, `cleanup-safety` and `shell-portability` | `linux-arm64` |
 
 The npm commands run with `ts/` as their working directory, matching the
 Makefile.
@@ -98,6 +99,47 @@ Any new path that deletes state belongs in this gate with the same shape: an
 owned root derived from the file's own location, a resolved target proved to sit
 strictly inside it, a refusal instead of a silent skip, and a sentinel outside
 the intended deletion root.
+
+## The shell floor
+
+`verify-gate.sh` is the CI entry point and it also runs on the steward host, where
+`/bin/bash` is 3.2. Two defects there reported a gate as verified without
+checking anything. On 3.2 an empty array is unset under `set -u`, so expanding the
+optional `--profile` argv with `"${profile_args[@]}"` aborted the run; and an
+`EXIT` trap handed that abort to the shell as status 0, so the abort looked like
+a pass. A dangling option value (`--profile` with nothing after it) reached the
+same masked abort through `shift`.
+
+The floor is now 3.2 through 5.x, and it is stated rather than assumed. The
+optional argv is expanded only as `${forward_args[@]+"${forward_args[@]}"}`, which
+contributes no words when the array is empty and both words when it holds a pair,
+keeping every word boundary. A shell under 3.2 is refused by name before anything
+reads the tree, a missing option value is refused by name, and the script fails
+closed: until an outcome is decided it reports failure, so no fatal error can be
+read as success on any shell.
+
+`shell-portability` is the gate that keeps that true. It drives the real script
+with zero, one and two optional words, compares its status and its
+`validation-evidence: FAIL` line against a direct verifier call, proves a
+single-word value keeps its boundary, and proves the shell-floor block by
+extracting it from the script's own source and running it against a table of
+version pairs. A lint rejects any tracked shell script that expands a
+possibly-empty array outside the guarded idiom, so the defect cannot come back by
+edit.
+
+Interpreters are discovered, never downloaded: `/bin/bash`, the usual Homebrew and
+`/usr/local` paths, and `bash` on `PATH`. Every interpreter found is exercised and
+named. The producer image ships bash 5 only, so a producer run proves the 5.x
+class and the static lint and says which class it did not exercise; on a host with
+`/bin/bash` 3.2 the same gate proves the 3.2 class:
+
+```bash
+python3 scripts/evidence/check-shell-portability.py --verbose
+python3 scripts/evidence/check-shell-portability.py --require-bash-3   # steward host run
+```
+
+`--require-bash-3` refuses to pass when no bash 3.x interpreter was found, so a
+host run cannot quietly claim a class it never exercised.
 
 ## Producing a record
 
