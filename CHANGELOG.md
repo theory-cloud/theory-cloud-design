@@ -7,6 +7,58 @@ Conventional Commits on the `staging → premain → main` branch flow.
 Do not hand-edit released sections; add a Conventional Commit and let
 the release pipeline populate the next entry.
 
+## [2.2.0-rc.9](https://github.com/theory-cloud/theory-cloud-design/compare/v2.2.0-rc.8...v2.2.0-rc.9) (2026-12-23)
+
+
+### Features
+
+* **tokens:** ship the focus ring token block ([86692df](https://github.com/theory-cloud/theory-cloud-design/commit/86692df2eea3abdf51fceb5b63978d8d7d41c81c))
+
+
+### Bug Fixes
+
+* **assets:** refuse a build directory that resolves outside the checkout ([4817745](https://github.com/theory-cloud/theory-cloud-design/commit/48177452d71aaf0fb832d6c8f599457f47ed58f3))
+* **clean:** delete only this checkout's build outputs ([3d19502](https://github.com/theory-cloud/theory-cloud-design/commit/3d195025573cb02a96057e977d6dd2d11c2d1ab7))
+* **clean:** prove every cleanup target is inside this checkout before deleting ([49ab1ea](https://github.com/theory-cloud/theory-cloud-design/commit/49ab1eade3373f5a8cb786a81763a626f4695c07))
+* **deps:** move the FaceTheory validation pin to v6.1.0 ([a9ff252](https://github.com/theory-cloud/theory-cloud-design/commit/a9ff252e3f02ac5e20d6743f67cf0ce757c1a267))
+* **evidence:** gate the cleanup paths on refusal and sentinel cases ([75ca541](https://github.com/theory-cloud/theory-cloud-design/commit/75ca54186d06c4985043a45981ee73dae620e529))
+* **evidence:** project the release-notes class so a back-merge is release-only ([79c6c37](https://github.com/theory-cloud/theory-cloud-design/commit/79c6c37ca478796e7a3efc49c9dbf196be18951f))
+* **evidence:** project the release-notes class so a back-merge is release-only ([ba18e55](https://github.com/theory-cloud/theory-cloud-design/commit/ba18e55fbbd5704ad308c20d01b6606d4b33cac6))
+* **evidence:** re-collect after normalizing the new check's file mode ([2c54e32](https://github.com/theory-cloud/theory-cloud-design/commit/2c54e3291941842a01b038ab1bb8fdb63ee86ea9))
+* **evidence:** re-collect the records the cleanup guards and the new gate stale ([93d0ac6](https://github.com/theory-cloud/theory-cloud-design/commit/93d0ac61a8382dd2beda4a90850a3388562d9aa5))
+* **evidence:** re-collect the records the release-notes projection stales ([e871690](https://github.com/theory-cloud/theory-cloud-design/commit/e871690db9c4f0112ff2dac8dfab9ba0f17331b3))
+* **evidence:** re-collect the records the shell-portability gate stales ([b4b39da](https://github.com/theory-cloud/theory-cloud-design/commit/b4b39daf8076dbcada2d9048251dbf23374d1c35))
+* **evidence:** re-collect the records the verifier mode changes ([59a8f3e](https://github.com/theory-cloud/theory-cloud-design/commit/59a8f3ea70825ba6e1e8b41dca13af55b5c5801c))
+* **evidence:** re-collect the rubric record the premain release output stales ([df32555](https://github.com/theory-cloud/theory-cloud-design/commit/df32555639f3dc05984e883c25e41100cbefae56))
+* **evidence:** run the gate verifier on bash 3.2 and fail closed ([597183a](https://github.com/theory-cloud/theory-cloud-design/commit/597183a00efce2834a5668ace9d5e07179715d34))
+* **evidence:** run the gate verifier on bash 3.2 and fail closed ([b8df890](https://github.com/theory-cloud/theory-cloud-design/commit/b8df890224e772aee8eb2563fdce01ffd3156ce2))
+* **release:** back-merge premain into staging after the [#108](https://github.com/theory-cloud/theory-cloud-design/issues/108) promotion ([05f75f2](https://github.com/theory-cloud/theory-cloud-design/commit/05f75f2fede2fe53a58132e0629ab583b368479c))
+* **release:** back-merge premain into staging after the [#108](https://github.com/theory-cloud/theory-cloud-design/issues/108) promotion ([b3677e2](https://github.com/theory-cloud/theory-cloud-design/commit/b3677e2239d4d0455dca902111ee1f0d6063e6be))
+* **release:** back-merge premain into staging before design release ([56cb829](https://github.com/theory-cloud/theory-cloud-design/commit/56cb8294f8f954ccb8a09a3ab27a606b2f01efa6))
+* **release:** back-merge premain into staging before design release ([2699f8f](https://github.com/theory-cloud/theory-cloud-design/commit/2699f8fe2294722e85e926625b254b8db8553292))
+* **release:** promote staging to premain for design release ([dacd533](https://github.com/theory-cloud/theory-cloud-design/commit/dacd5335dd2f18cfebb99d4b9bbe67b306bd278f))
+* **release:** promote staging to premain with the release-notes evidence class ([2f31e29](https://github.com/theory-cloud/theory-cloud-design/commit/2f31e294731bddf123faffdf7aadc9a682856678))
+
+
+### Documentation
+
+* **brand:** state the measured contrast roles and rendered-state rules ([c715804](https://github.com/theory-cloud/theory-cloud-design/commit/c7158049d4d54e133b482f8b055078c6fbab9972))
+* **design:** fold P2-10 measurement and parity notes into the brand pack ([204f7d1](https://github.com/theory-cloud/theory-cloud-design/commit/204f7d183197efe191da5b1c5b0540da53e2c45e))
+* **design:** record the THE-4020 interaction refinement measurements ([7653e37](https://github.com/theory-cloud/theory-cloud-design/commit/7653e375845176919c27bc840f6a02fae552cd51))
+* **release:** record the 2.2.0 against v2.2.0-rc.8 token parity (THE-4021 parity half) ([5cf7389](https://github.com/theory-cloud/theory-cloud-design/commit/5cf7389bed7fd626fde23b9e71bede479423c235))
+
+
+### Maintenance
+
+* **evidence:** re-collect records after folding P2-10 notes into brand pack ([5a949b4](https://github.com/theory-cloud/theory-cloud-design/commit/5a949b4f152ba14ab0dfb3cc13cfd6ec23d1d63e))
+* **evidence:** re-collect rubric records in the Linux producer for P2-10 ([59886e4](https://github.com/theory-cloud/theory-cloud-design/commit/59886e40c17cedcf9b0e81bc4a2f233911c4b9f5))
+
+
+### Tests
+
+* **contrast:** assert the focus-ring contract (failing first) ([87ab008](https://github.com/theory-cloud/theory-cloud-design/commit/87ab0080d21a273fc038216bb54f49121c9f104a))
+* **contrast:** make the §6 colour roles executable in npm run check ([70da7a5](https://github.com/theory-cloud/theory-cloud-design/commit/70da7a5c81a160abda7623522151a45ed5446375))
+
 ## [2.2.0-rc.8](https://github.com/theory-cloud/theory-cloud-design/compare/v2.2.0-rc.7...v2.2.0-rc.8) (2026-11-30)
 
 
