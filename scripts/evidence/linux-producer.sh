@@ -4,7 +4,7 @@
 # The registry declares one proof profile, `linux-arm64`, and every record must
 # be produced under it. The producer is the `node:24-slim` image pinned by
 # digest below, run arm64 under colima on the steward host. Its Debian release
-# supplies git, python3 and libcairo2; the raster toolchain comes from
+# supplies git, make, python3 and libcairo2; the raster toolchain comes from
 # scripts/requirements.txt inside the image, so no toolchain is taken from the
 # host.
 #
@@ -43,7 +43,7 @@ exec docker run --rm --platform linux/arm64 \
 
     export DEBIAN_FRONTEND=noninteractive
     apt-get update -qq
-    apt-get install -y -qq --no-install-recommends git libcairo2 python3 python3-venv >/dev/null
+    apt-get install -y -qq --no-install-recommends git libcairo2 make python3 python3-venv >/dev/null
 
     # A pristine copy with its own index: /host/.git points at the parent
     # Factory git directory and must not be touched from here.
