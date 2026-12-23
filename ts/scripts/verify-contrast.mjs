@@ -11,6 +11,9 @@
  *   WCAG 2.2 SC 1.4.3 Contrast (Minimum), AA  — 4.5:1 normal text, 3:1 large text
  *   WCAG 2.2 SC 1.4.11 Non-text Contrast, AA  — 3:1 for UI component states and
  *                                               meaningful graphical objects
+ *   WCAG 2.2 SC 2.4.7 Focus Visible, AA       — a visible focus indicator (no ratio)
+ *   WCAG 2.2 SC 2.4.13 Focus Appearance, AAA  — >= 2 CSS px thick indicator, >= 3:1
+ *                                               against its adjacent colours
  *
  * Ratios use the WCAG relative-luminance formula on the sRGB hex values the
  * token modules lock (§27.C). Nothing here samples a screenshot or reads a
@@ -266,6 +269,15 @@ const OVERLAY_ALPHAS = [0.08, 0.12];
 /** FaceTheory's own focus-ring fallback, the pre-token baseline for a ring. */
 const FACETHEORY_FALLBACK_RING = "#1b1b1f";
 
+/**
+ * Focus-ring floors (§11 "Focus indicator"). 2 px is the WCAG 2.4.13 floor and
+ * the pack ships 3 px; the gap keeps the ring off a fill it cannot reach 3:1
+ * against, so it is asserted rather than assumed.
+ */
+const MIN_RING_WIDTH_PX = 3;
+const MIN_RING_OFFSET_PX = 2;
+const MIN_RING_CONTRAST = 3;
+
 /* -------------------------------------------------------------------------- */
 /* Evaluation                                                                 */
 /* -------------------------------------------------------------------------- */
@@ -326,6 +338,45 @@ const assertBelow = (setLabel, tokenSet, rule, max) => {
     }
   }
   measurements.push({ set: setLabel, id: rule.id, worst: highest, worstGround: highestGround, bound: `< ${max}:1` });
+};
+
+/**
+ * The focus ring is measured against what it is adjacent to: the ramp it is
+ * drawn on, and the tinted overlay it can sit on. The ring is separated from
+ * the control by `ringOffset`, so the control's own fill is not an adjacent
+ * colour — no single colour reaches 3:1 against both Midnight and a Core Blue
+ * fill (§11).
+ */
+const checkRingContrast = (setLabel, tokenSet, ringColor) => {
+  let worst = Number.POSITIVE_INFINITY;
+  let worstGround = "";
+  for (const slot of RAMP) {
+    const ground = tokenSet.palette[slot];
+    const measured = contrast(ringColor, ground);
+    if (measured < worst) {
+      worst = measured;
+      worstGround = slot;
+    }
+    if (measured < MIN_RING_CONTRAST) {
+      fail(`${setLabel}: focus ring ${ringColor} on ${slot} ${ground} measures ${ratio(measured)}, below ${MIN_RING_CONTRAST}:1`);
+    }
+  }
+  for (const groundSlot of ["background", "surfaceContainer"]) {
+    for (const alpha of OVERLAY_ALPHAS) {
+      const tinted = composite(tokenSet.palette.surfaceTint, tokenSet.palette[groundSlot], alpha);
+      const measured = contrast(ringColor, tinted);
+      if (measured < worst) {
+        worst = measured;
+        worstGround = `${tokenSet.palette.surfaceTint}@${alpha} over ${groundSlot} (${tinted})`;
+      }
+      if (measured < MIN_RING_CONTRAST) {
+        fail(
+          `${setLabel}: focus ring ${ringColor} on the tinted overlay ${tinted} (${tokenSet.palette.surfaceTint}@${alpha} over ${groundSlot}) measures ${ratio(measured)}, below ${MIN_RING_CONTRAST}:1`,
+        );
+      }
+    }
+  }
+  measurements.push({ set: setLabel, id: "focus ring on the ramp and on the tinted overlays", worst, worstGround, bound: `>= ${MIN_RING_CONTRAST}:1` });
 };
 
 /* -------------------------------------------------------------------------- */
@@ -425,6 +476,25 @@ const run = () => {
       }
     }
 
+    // Focus ring: presence, geometry (the gap), contrast against the ramp and
+    // against the tinted overlays it can sit on.
+    const focus = tokenSet.focus;
+    if (focus === undefined) {
+      fail(
+        `${setLabel}: no focus token block — FaceTheory's primitives then fall back to a 2 px ${FACETHEORY_FALLBACK_RING} ring, which measures ${ratio(contrast(FACETHEORY_FALLBACK_RING, palette.background))} on ${palette.background}`,
+      );
+    } else {
+      const width = px(focus.ringWidth);
+      const offset = px(focus.ringOffset);
+      if (!(width >= MIN_RING_WIDTH_PX)) {
+        fail(`${setLabel}: focus.ringWidth is ${focus.ringWidth}; the pack ships ${MIN_RING_WIDTH_PX}px (the WCAG 2.4.13 floor is 2px)`);
+      }
+      if (!(offset >= MIN_RING_OFFSET_PX)) {
+        fail(`${setLabel}: focus.ringOffset is ${focus.ringOffset}; a ${MIN_RING_OFFSET_PX}px gap keeps the ring off a Core Blue fill it cannot reach 3:1 against`);
+      }
+      checkRingContrast(setLabel, tokenSet, focus.ringColor);
+    }
+
     // Overlay composites: the surface tint over an elevation ground.
     for (const groundSlot of ["background", "surfaceContainer"]) {
       for (const alpha of OVERLAY_ALPHAS) {
@@ -473,6 +543,7 @@ for (const id of [
   "secondaryFixed (the body-text violet role) on the ramp",
   "onPrimary (dark ink) on the Core Blue fill",
   "primary (Core Blue) as link and action text on the ramp",
+  "focus ring on the ramp and on the tinted overlays",
 ]) {
   const row = headline(id);
   if (row === undefined) continue;
