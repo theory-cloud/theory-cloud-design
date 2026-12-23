@@ -43,6 +43,7 @@ export {
   type TheoryCloudTypographyTokens,
   type TheoryCloudRoundnessTokens,
   type TheoryCloudSpacingTokens,
+  type TheoryCloudFocusTokens,
   type TheoryCloudTokenSet,
 } from "./tokens/index.js";
 
