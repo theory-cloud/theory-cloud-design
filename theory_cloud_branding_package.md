@@ -385,6 +385,14 @@ Colour roles in product UI are measured, not chosen per screen. The ratios in §
 
 **Proof boundary.** The executable check proves token-pair arithmetic on the compiled token sets. It does not read rendered pixels, does not run a screen reader, and does not replace a rendered-state measurement in a consumer app: a focus ring over a real control, a tint over a real image and a chart mark on a real chart are consumer-side checks.
 
+### Control geometry
+
+Measured refinements and what was adopted, with the numbers in `docs/interaction-refinement-measurements.md`. A geometry rule is a rule for the consuming surface's stylesheet: the token set carries no height, size or type-scale slot, so none of these is enforceable by the check.
+
+- **Primary and secondary actions are at least 48 px tall** (= 12 × `spacing.baseUnit`). The Phase 1 homepage measures 45 px (27 px line box + 2 × 8 px padding + 2 × 1 px border); FaceTheory `v6.1.0`'s `--lg` button measures 48 px. 48 px stays on the 4 px grid and inside the 48–52 px band.
+- **A standalone interactive target is at least 44 px** where the composition can afford it (WCAG 2.5.5, AAA). WCAG 2.2 AA asks 24 px (2.5.8) and every measured target clears it: site nav link 30 px, tertiary action 35 px, skip link 43 px, primary and secondary actions 45 px. A link inside a sentence is exempt under 2.5.5's inline exception. The pack records the numbers rather than imposing the AAA size, because the AA floor is met.
+- **Display sizes are set by the composition, not by a narrow-width scale.** The narrow composition sets its `h1` at 2.25 rem (36 px) and 320 px leaves a 280 px column; the widest heading word measures 161 px in a conservative advance model, a 1.74× margin (a 62.5 px `h1` would still fit one word). A 4 rem display size is used only at 1120 px and above, where the column is at least 1072 px. At 400 % zoom a 1280 px viewport is the same 320 px column and the narrow composition applies.
+
 ---
 
 ## 12. Messaging System
