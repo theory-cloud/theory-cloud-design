@@ -57,7 +57,7 @@
     "build": "tsc && node scripts/copy-assets.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:facetheory": "tsc -p tsconfig.facetheory.json",
-    "check": "npm run typecheck && npm run typecheck:facetheory",
+    "check": "npm run build && npm run typecheck && npm run typecheck:facetheory && node scripts/verify-contrast.mjs",
     "clean": "rm -rf dist",
     "prepack": "npm run clean && npm run build"
   },
