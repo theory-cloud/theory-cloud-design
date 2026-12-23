@@ -32,6 +32,10 @@
  * under `npm run check`, which fails when a body-text pair drops below the
  * WCAG 2.2 AA 4.5:1 floor or a non-text pair below 3:1. §6 states which
  * colours are non-body-text; §11 states the rendered-state rules.
+ *
+ * The `focus` block is the one rendered-state treatment the pack can ship as a
+ * value: FaceTheory's `StitchTokenSet` carries `focus?`, so every surface here
+ * inherits the same 3 px Core Blue ring at a 2 px gap through the base spread.
  */
 
 import type { TheoryCloudTokenSet } from "./types.js";
@@ -314,5 +318,18 @@ export const theoryCloudBaseTokens: TheoryCloudTokenSet = {
   },
   spacing: {
     baseUnit: baseSpacingUnit,
+  },
+  // Focus ring (§11 "Focus indicator", THE-4020). Core Blue at 3 px with a
+  // 2 px gap: 7.19:1 on Midnight, 6.88:1 on surfaceContainerLow, 6.39:1,
+  // 5.73:1, 5.06:1 on surfaceBright, and at least 5.26:1 on the tinted
+  // overlays of every surface. The gap is load-bearing — Core Blue's fill
+  // luminance (0.35438) and Midnight's (0.00624) leave no colour that
+  // reaches 3:1 against both — and it is what the documentation site's
+  // 3 px / 2 px ring already does. FaceTheory's fallback (2 px #1b1b1f)
+  // measures 1.09:1 on Midnight and fails the 3:1 non-text floor.
+  focus: {
+    ringWidth: "3px",
+    ringColor: brandCoreBlue,
+    ringOffset: "2px",
   },
 };
