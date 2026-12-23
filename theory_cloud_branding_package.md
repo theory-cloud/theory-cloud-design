@@ -193,6 +193,34 @@ Use gradients only in:
 
 Avoid overusing gradients in body UI.
 
+### Contrast roles
+
+The eight brand hexes are locked, so which colour may carry text is arithmetic, not taste. Every ratio below is the WCAG 2.2 relative-luminance ratio computed from the locked hex values at `ts/src/tokens/base.ts`; `ts/scripts/verify-contrast.mjs` recomputes them under `npm run check` and fails on drift. The rules are in §11; the locks are in §27.C.
+
+**Steel `#6F7D95` and Violet Signal `#7A5CFF` are non-body-text colours.** Neither reaches the WCAG 2.2 SC 1.4.3 AA floor of 4.5:1 for normal text on any surface the pack ships:
+
+| Colour | Midnight `#081226` | surfaceContainerLow `#0B172D` | surfaceContainer `#111E38` | surfaceContainerHigh `#17264A` | surfaceBright `#1D2E5C` |
+| --- | --- | --- | --- | --- | --- |
+| Steel linework | 4.48:1 | 4.29:1 | 3.98:1 | 3.57:1 | 3.16:1 |
+| Violet Signal accent | 4.27:1 | 4.09:1 | 3.79:1 | 3.40:1 | 3.01:1 |
+
+Both clear the SC 1.4.11 non-text floor of 3:1 everywhere in that ramp, which is the floor their roles are measured against: Steel is boundary and linework, Violet Signal is accent and graphical mark. The dimmer Steel derivative behind `outlineVariant` (`#3B465C`) measures 1.97:1 on Midnight and is decoration only — never a control boundary and never a state carrier.
+
+**Violet text uses the fixed violet.** `secondaryFixed` (`#B6A4FF`) is the body-text violet role: 8.66:1 on Midnight, 6.10:1 on surfaceBright. `secondaryFixedDim` (`#9B85FF`) measures 6.39:1 down to 4.50:1 on surfaceBright — at the floor on the brightest container, so `secondaryFixed` is the safer text tone there.
+
+**Dark ink on bright blue.** The correct ink on a Core Blue fill is Midnight: `onPrimary` `#081226` on `primary` `#2EA7FF` measures 7.19:1. Ice White on the same blue measures 2.44:1 and Mist 2.06:1, so neither is a Core Blue button label. Each blue container names its own ink:
+
+| Blue | Ink | Ratio |
+| --- | --- | --- |
+| `primary` Core Blue `#2EA7FF` | `onPrimary` Midnight `#081226` | 7.19:1 |
+| `primaryFixed` `#7FC7FF` | `onPrimaryFixed` Midnight `#081226` | 10.24:1 |
+| `primaryFixedDim` `#5CB5FF` | `onPrimaryFixedVariant` Graphite `#1C2433` | 7.05:1 |
+| `primaryContainer` `#143B5C` | `onPrimaryContainer` Ice White `#F4F8FF` | 10.89:1 |
+
+On the deepest blue container the ink inverts — Midnight on `primaryContainer` measures 1.61:1 — which is why the pairing is stated per container rather than per colour.
+
+**A tint never carries meaning alone.** A surface tint, an elevation wash or a state tint is always paired with a label, an icon or state text: colour is never the only carrier (WCAG 1.4.1). A tint is also bounded — composited over its ground it may not push body text below 4.5:1 (§11).
+
 ---
 
 ## 7. Typography
@@ -320,6 +348,42 @@ Theory Cloud interfaces should feel like:
 
 ### Signature UI pattern
 Use segmented rectangular modules with one curved internal highlight to echo the logo.
+
+### Contrast and colour roles
+
+Colour roles in product UI are measured, not chosen per screen. The ratios in §6 are recomputed by `ts/scripts/verify-contrast.mjs` on the compiled token sets as part of `npm run check`: 128 token pairs across the base, Core, MCP and Auth sets, with a negative self-test that makes the checker reject a failing pair. A rule below that the script cannot compute is a rendered-state rule and stays a consumer-side check.
+
+**Floors.** WCAG 2.2 SC 1.4.3 (AA) 4.5:1 for normal text and 3:1 for large text (≥ 18.66 px bold or ≥ 24 px); SC 1.4.11 (AA) 3:1 for UI component states and meaningful graphical objects.
+
+**Body-text roles.** `onSurface` Ice White (17.53:1 on Midnight, 12.34:1 on surfaceBright), `onSurfaceVariant` Mist (14.83:1 to 10.44:1) — the quiet tone is quiet, never below AA — and for accent text `secondaryFixed`, `primaryFixed` (7.21:1 worst case) and `tertiaryFixed` (8.67:1 worst case). Core Blue as link and action text measures 7.19:1 on Midnight and 5.06:1 on surfaceBright.
+
+**Non-body-text register.** Steel `#6F7D95`, Violet Signal `#7A5CFF` and the dim Steel derivative `#3B465C` may not be assigned to any body-text slot: `onSurface`, `onSurfaceVariant`, `onBackground`, `onPrimary`, `onPrimaryContainer`, `onPrimaryFixed`, `onPrimaryFixedVariant`, `onSecondaryContainer`, `onSecondaryFixed`, `onSecondaryFixedVariant`, `onTertiary`, `onTertiaryContainer`, `onTertiaryFixed`, `onTertiaryFixedVariant`, `onErrorContainer`, `inverseOnSurface`. Steel is the boundary colour of a control (3.16:1 worst case, above the 3:1 non-text floor); a control's *label* uses a body-text role.
+
+**Named below-floor pairs.** These measure below a floor and are classified rather than silently used:
+
+| Pair | Measured | Classification | Use instead |
+| --- | --- | --- | --- |
+| Steel on Midnight | 4.48:1 | non-body-text (boundary) | Mist or Ice White for text |
+| Violet Signal on Midnight | 4.27:1 | non-body-text (accent, mark) | `secondaryFixed` for violet text (8.66:1) |
+| `onSecondary` Ice White on the Violet Signal fill | 4.11:1 | large text only (3:1 floor) | `secondaryFixed` with Midnight ink (8.66:1), or `secondaryContainer` with Ice White (13.01:1) |
+| `onError` Ice White on the error fill | 2.86:1 | never text on the fill — below both floors | `errorContainer` with `onErrorContainer` (13.74:1); error as text on Midnight is 6.14:1 |
+| error as text on `surfaceBright` | 4.32:1 | large text only on the brightest container | keep error text on grounds through `surfaceContainerHigh` (4.89:1) |
+
+**Tint never carries meaning alone.** A tint, an elevation wash or a state tint is always accompanied by a label, an icon or state text (WCAG 1.4.1). Composited over its ground the tint is bounded too: `surfaceTint` at 8% and 12% over `background` and `surfaceContainer` keeps Ice White at 12.83:1 or better, Mist at 10.86:1 or better and Steel at 3.28:1 or better, so a tinted overlay never costs body text its floor or linework its boundary.
+
+**Focus indicator.** WCAG 2.2 SC 2.4.7 (AA) requires a visible keyboard focus indicator; SC 1.4.11 puts it at 3:1 against its adjacent colours; SC 2.4.13 (AAA) asks for an indicator at least 2 CSS px thick whose contrast against the unfocused state is 3:1. A focus ring is measured against the colour it is *adjacent* to. With a gap, that is the surface behind the gap:
+
+- the ring must reach 3:1 against every ground in the Midnight ramp — Core Blue measures 7.19:1 on Midnight and 5.06:1 on surfaceBright;
+- the ring is at least 3 px thick with a gap of at least 2 px. The gap is load-bearing, not decorative: Core Blue's fill luminance is 0.35438 and Midnight's is 0.00624, so a colour at 3:1 against Midnight needs a luminance of at least 0.1187 while a colour at 3:1 against a Core Blue fill needs 0.0848 or less (or 1.163 or more, which no colour has). No single colour reaches 3:1 against both the surface and a Core Blue fill, so the ring is separated from the control instead of touching it;
+- the browser default ring is not an acceptable treatment, and neither is FaceTheory's `#1b1b1f` fallback: it measures 1.09:1 on Midnight and 1.04:1 on `surfaceContainer`.
+
+**Disabled versus enabled.** WCAG 1.4.3 exempts text that is part of an *inactive* user interface component, and 1.4.11 exempts inactive components too: a genuinely disabled control may sit below the floors. Nothing else may. An enabled control, an enabled alternative, the label of an alternative the reader can take, and any text explaining why an action is unavailable are enabled text and must reach 4.5:1. A low-contrast *enabled* element is a contrast failure, not a disabled state — do not label it "disabled" to exempt it, and do not reach for a dimmed text colour to signal disabledness (the pack ships no dimmed text colour for that purpose).
+
+**Overlays.** A translucent panel, scrim or tint is composited over its ground before any ratio is computed: `composite(tint, ground, alpha)` per sRGB channel, then the ratio. A ratio computed against the tint's nominal colour rather than the composite is not a measurement.
+
+**Chart and graphical marks.** A mark that carries meaning reaches 3:1 against its ground (SC 1.4.11): Violet Signal 3.01:1 worst case, Core Blue 5.06:1, Phi Gold 5.87:1. Series are never separated by hue alone — pair each series with a shape, a label or a pattern (WCAG 1.4.1).
+
+**Proof boundary.** The executable check proves token-pair arithmetic on the compiled token sets. It does not read rendered pixels, does not run a screen reader, and does not replace a rendered-state measurement in a consumer app: a focus ring over a real control, a tint over a real image and a chart mark on a real chart are consumer-side checks.
 
 ---
 
@@ -984,6 +1048,13 @@ Use only in:
 - launch visuals
 
 Do not use gradients for long-form UI text, standard buttons, or dense product surfaces.
+
+#### Contrast rules
+- Steel `#6F7D95` and Violet Signal `#7A5CFF` are non-body-text colours: 4.48:1 and 4.27:1 on Midnight, both below the 4.5:1 AA floor for normal text; both above the 3:1 non-text floor.
+- Violet text uses `secondaryFixed` `#B6A4FF` (8.66:1 on Midnight, 6.10:1 on surfaceBright).
+- The ink on a Core Blue fill is Midnight (`onPrimary`, 7.19:1); Ice White on that blue is 2.44:1 and is not a button label.
+- `outlineVariant` `#3B465C` is decoration only (1.97:1) and never a control boundary or a state carrier.
+- Contrast floors, rendered-state rules and the below-floor pairs are stated in §11 and recomputed by `ts/scripts/verify-contrast.mjs` under `npm run check`.
 
 ---
 

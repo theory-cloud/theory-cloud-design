@@ -26,6 +26,12 @@
  * does not force a FaceTheory pin. Compatibility with the `StitchTokenSet`
  * shape from `@theory-cloud/facetheory` is enforced by the contract
  * typecheck in `contracts/facetheory-stitch-token-set.ts`.
+ *
+ * Colour roles are measured, not asserted: the ratios quoted beside a hex
+ * below are recomputed from these literals by `scripts/verify-contrast.mjs`
+ * under `npm run check`, which fails when a body-text pair drops below the
+ * WCAG 2.2 AA 4.5:1 floor or a non-text pair below 3:1. §6 states which
+ * colours are non-body-text; §11 states the rendered-state rules.
  */
 
 import type { TheoryCloudTokenSet } from "./types.js";
@@ -39,19 +45,49 @@ import type { TheoryCloudTokenSet } from "./types.js";
  * the inputs are named.
  * ------------------------------------------------------------------------ */
 
-/** Midnight — deep base for product and brand surfaces. */
+/**
+ * Midnight — deep base for product and brand surfaces.
+ *
+ * Also the ink on a bright blue fill: as `onPrimary` it measures 7.19:1 on
+ * Core Blue (§6 "Dark ink on bright blue"). Ice White on that blue is 2.44:1.
+ */
 export const brandMidnight = "#081226";
 
-/** Core Blue — system intelligence / clarity. Primary accent. */
+/**
+ * Core Blue — system intelligence / clarity. Primary accent.
+ *
+ * Carries Midnight ink at 7.19:1; as link and action text it measures 7.19:1
+ * on Midnight and 5.06:1 on surfaceBright.
+ */
 export const brandCoreBlue = "#2EA7FF";
 
-/** Violet Signal — generative core / memory / energy. Secondary accent. */
+/**
+ * Violet Signal — generative core / memory / energy. Secondary accent.
+ *
+ * Non-body-text (§6, §11): 4.27:1 on Midnight and 3.01:1 on surfaceBright,
+ * so it clears the 3:1 non-text floor as an accent and graphical mark and
+ * never reaches the 4.5:1 floor for normal text. Violet text uses
+ * `secondaryFixed` (`violetSignalFixed`).
+ */
 export const brandVioletSignal = "#7A5CFF";
 
-/** Ice White — typography and high-contrast interface text. */
+/**
+ * Ice White — typography and high-contrast interface text.
+ *
+ * 17.53:1 on Midnight, 12.34:1 on surfaceBright. Not the ink for a Core Blue
+ * fill (2.44:1 there); a deep blue container takes it (10.89:1 on
+ * `primaryContainer`).
+ */
 export const brandIceWhite = "#F4F8FF";
 
-/** Steel — neutral UI linework. */
+/**
+ * Steel — neutral UI linework.
+ *
+ * Non-body-text (§6, §11): 4.48:1 on Midnight, 3.16:1 on surfaceBright. It
+ * clears the 3:1 non-text floor as a control boundary and never reaches the
+ * 4.5:1 floor for normal text, so it is never assigned to a body-text slot;
+ * `onSurfaceVariant` (Mist, 14.83:1 to 10.44:1) is the quiet text tone.
+ */
 export const brandSteel = "#6F7D95";
 
 /** Mist — soft background tint; quiet on-surface variant text. */
@@ -88,7 +124,13 @@ const midnightLift3 = "#17264A";
 /** Midnight highest — focused or elevated panels. */
 const midnightLift4 = "#1D2E5C";
 
-/** Dimmer Steel for outlineVariant (less insistent separators). */
+/**
+ * Dimmer Steel for outlineVariant (less insistent separators).
+ *
+ * Decoration only: 1.97:1 on Midnight, 2.08:1 on surfaceDim — below the 3:1
+ * non-text floor, so it is a separator and never the only carrier of a
+ * control boundary or a state.
+ */
 const steelDim = "#3B465C";
 
 /**
@@ -122,10 +164,20 @@ const coreBlueInverse = "#1274BF";
 /** Violet Signal × Midnight — deep violet container. */
 const violetSignalContainerDark = "#2C1F6B";
 
-/** Violet Signal lifted. */
+/**
+ * Violet Signal lifted — the body-text violet role (§6, §11).
+ *
+ * 8.66:1 on Midnight, 6.10:1 on surfaceBright: the violet to use for text
+ * and for a violet ground carrying Midnight ink (`onSecondaryFixed`).
+ */
 const violetSignalFixed = "#B6A4FF";
 
-/** Violet Signal fixed-dim. */
+/**
+ * Violet Signal fixed-dim — violet text on the darker grounds.
+ *
+ * 6.39:1 on Midnight and 4.50:1 on surfaceBright, i.e. at the floor on the
+ * brightest container; prefer `violetSignalFixed` for text there.
+ */
 const violetSignalFixedDim = "#9B85FF";
 
 /** Phi Gold × Midnight — deep gold container. */
@@ -187,6 +239,10 @@ export const theoryCloudBaseTokens: TheoryCloudTokenSet = {
     secondaryContainer: violetSignalContainerDark,
     secondaryFixed: violetSignalFixed,
     secondaryFixedDim: violetSignalFixedDim,
+    // Recorded below the 4.5:1 body floor: 4.11:1 on the Violet Signal fill,
+    // so large text only. Body-size text on a violet ground uses
+    // secondaryFixed with Midnight ink (8.66:1) or secondaryContainer with
+    // Ice White (13.01:1). See §11 "Named below-floor pairs".
     onSecondary: brandIceWhite,
     onSecondaryContainer: brandIceWhite,
     onSecondaryFixed: brandMidnight,
@@ -222,15 +278,22 @@ export const theoryCloudBaseTokens: TheoryCloudTokenSet = {
     // On-background / on-surface typography colors.
     onBackground: brandIceWhite,
     onSurface: brandIceWhite,
+    // Mist is the quiet tone and stays above AA: 14.83:1 on Midnight, 10.44:1
+    // on surfaceBright.
     onSurfaceVariant: brandMist,
 
     // Outlines — Steel and a dimmer derivative for "restrained linework."
+    // Steel is the boundary colour (3.16:1 worst case, above the 3:1
+    // non-text floor); outlineVariant is decoration only (1.97:1).
     outline: brandSteel,
     outlineVariant: steelDim,
 
     // System error — calibrated red, not defined in the brand doc.
     error: systemError,
     errorContainer: systemErrorContainer,
+    // Recorded below both floors: Ice White on the error fill measures
+    // 2.86:1. Error surfaces carry text through errorContainer with Ice
+    // White (13.74:1); the token decision stays open (THE-4019).
     onError: brandIceWhite,
     onErrorContainer: brandIceWhite,
   },
