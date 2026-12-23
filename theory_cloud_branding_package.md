@@ -2038,3 +2038,312 @@ With the platform diagram and header model defined, the next most useful deliver
 
 The strongest immediate next step is to produce the **visual architecture diagram and header mockups** so the system can be assessed in concrete form.
 
+
+---
+
+## Appendix A — P2-10 interaction refinement measurements
+
+# Interaction refinement measurements (THE-4020)
+
+Four candidate refinements were evaluated against this pack's tokens, FaceTheory
+`v6.1.0` and the Phase 1 homepage build. One was adopted as a token change (the
+focus ring), one as a §11 geometry rule (the action height), and two were
+recorded as evaluated and not adopted.
+
+This file is the measurement record. §11 of
+`theory_cloud_branding_package.md` is the rule.
+
+## What was measured, and how
+
+**Proof class: local deterministic measurement.** Every number below comes from
+arithmetic over committed token hex values, from the text of two stylesheets, or
+from the FaceTheory `v6.1.0` release source. No browser ran, no pixel was
+sampled, no server was started and no Docker image was used. Nothing here is a
+screen-reader result, a rendered-pixel measurement or a WCAG conformance claim:
+a ratio computed from a token pair says what the tokens allow, not what a
+consumer paints.
+
+Inputs
+
+| Input | Ref |
+| --- | --- |
+| Token sets | `ts/src/tokens/base.ts`, `core.ts`, `mcp.ts`, `auth.ts` at this branch |
+| Contract type | `@theory-cloud/facetheory` `v6.1.0`, `dist/stitch-tokens/types.d.ts` |
+| Framework CSS | FaceTheory `v6.1.0` tag, `ts/src/responsive-primitives/index.ts` |
+| Framework a11y harness | FaceTheory `v6.1.0` tag, `ts/test/unit/a11y-patterns.test.ts` |
+| Phase 1 homepage | `theorycloud-handoffs/p1-2-3ca11a5/site/_site/index.html` and `assets/css/site.css` (read-only) |
+| Contrast arithmetic | `ts/scripts/verify-contrast.mjs` (WCAG 2.2 relative luminance) |
+
+## What the pack can express
+
+The token set is `mode`, `palette`, `typography` (three font stacks — no sizes),
+`roundness`, `spacing.baseUnit` (4 px). FaceTheory `v6.1.0` widened
+`StitchTokenSet` with three optional fields: `surface?`, `focus?`
+(`ringWidth`, `ringColor`, `ringOffset`) and `motion?`.
+
+So of the four refinements, only the focus ring has a token slot. Action
+height, target size and a display type scale are composition decisions a
+consuming surface makes in its own stylesheet; the pack can state a rule for
+them, and cannot ship a value for them. That is the difference between the
+refinement that was adopted as a token and the two that were recorded.
+
+## Measured baseline
+
+FaceTheory `v6.1.0` (framework defaults a consumer app inherits):
+
+| Surface | Value |
+| --- | --- |
+| Focus ring | `outline: var(--stitch-focus-ring-width, 2px) solid var(--stitch-focus-ring-color, #1b1b1f); outline-offset: var(--stitch-focus-ring-offset, 2px)` |
+| Focus ring contrast, unset tokens | `#1b1b1f` on Midnight 1.09:1, on `surfaceContainer` 1.04:1 — below the 3:1 non-text floor |
+| Buttons | `--sm` 2 rem (32 px), `--md` 2.5 rem (40 px), `--lg` 3 rem (48 px) `min-block-size` |
+| Disabled | `[disabled]` / `[aria-disabled="true"]` uses `opacity: 0.62`; the `--blocked` button keeps full contrast because its reason text stays readable |
+| a11y harness assertions | `a11y-patterns.test.ts` asserts `focus-visible` exists in the shipped stylesheet, plus skip-link, status-region and reduced-motion structure; no ring-contrast, target-size or type-scale assertion |
+
+Phase 1 homepage (`index.html`, `site.css`), body 18 px / line-height 1.5 →
+27 px line box, `.wrap` padding 20 px a side (280 px column at 320 px):
+
+| Element | Measured |
+| --- | --- |
+| `.action-primary` "Try an example" | 45 px tall (27 + 2×8 padding + 2×1 border) |
+| `.action-secondary` "I have an existing app" | 45 px tall |
+| `.action-tertiary` "Download the original file" (ethos page) | 35 px tall (27 + 2×4 padding, no border) |
+| `.site-nav a` | 30 px tall (27 + 2 padding-bottom + 1 border-bottom) |
+| `.skip-link`, focused | 43 px tall |
+| `:focus-visible` | `outline: 3px solid var(--core-blue); outline-offset: 2px` |
+| `h1` | 2.25 rem (36 px) phone, 2.75 rem (44 px) ≥ 720 px, 4 rem (64 px) ≥ 1120 px |
+| `h1` longest word "software" | 4.48 em in a conservative advance model = 161 px at 36 px; 1.74× headroom in the 280 px column; a 62.5 px `h1` would still fit one word |
+
+## Framework harness run (item 19)
+
+FaceTheory `v6.1.0` was taken read-only into a temp directory outside every
+repository (`git clone --filter=blob:none --no-checkout --depth 1 --branch
+v6.1.0`, sparse-checkout `ts/`), installed there with `npm ci`, and the two
+harness files named by item 19 were run with the repository's own runner form:
+
+```bash
+node --import tsx --test --test-concurrency=1 \
+  test/unit/a11y-patterns.test.ts test/unit/journey-keyboard-g1-g10.test.ts
+```
+
+Result: 18 tests, 18 pass, 0 fail, ~10.3 s. No browser, no Docker, no sibling
+checkout touched, and the temp copy was removed afterwards.
+
+What that run does and does not say: it proves the framework's own a11y harness
+is green at the pin this pack validates against. It does not measure this
+pack's tokens — the harness asserts the focus treatment structurally ("the
+stylesheet must define a focus-visible ring") and computes one contrast ratio
+from FaceTheory's own granted-consent fallback colours. So the focus token
+addition cannot break it, and it provides no evidence for the refinements
+beyond that. No screen-reader, rendered-pixel or zoom claim is made from it.
+
+## Per-refinement table
+
+| # | Candidate | Current token / value | Baseline metric | Candidate metric | Adopted | Reason |
+| --- | --- | --- | --- | --- | --- | --- |
+| a | 48–52 px primary actions | No token; Phase 1 `.action-primary` / `.action-secondary` = 45 px; FaceTheory `--lg` button = 48 px | 45 px, off the 4 px grid (27 px line box + 16 px padding + 2 px border) | 48 px = 12 × `spacing.baseUnit`, inside the band | **Yes, as a §11 rule (not a token)** | 45 px is 3 px short of the band and off the 4 px grid; 48 px is the framework's own `--lg` button and stays on the grid. No WCAG criterion is crossed between the two (both exceed 2.5.5's 44 px), so this is a geometry rule, and the pack has no token to carry it. |
+| b | 44 px targets | No token; measured targets 30 px (nav link), 35 px (tertiary action), 43 px (skip link), 45 px (primary/secondary) | Smallest measured target 30 px tall | 44 px is WCAG 2.5.5 (AAA); AA 2.5.8 asks 24 px | **No** | Every measured target already clears the AA floor the pack targets (2.5.8, 24 px). 44 px is AAA, and imposing it on every control across three consumer apps is a cascade with no AA gain; the pack records the numbers and leaves the call to the consuming stylesheet. §11 states the AA floor and the 2.5.5 inline exception. |
+| c | 3 px focus ring with a gap | No `focus` token in any of the four token sets, so FaceTheory falls back to 2 px `#1b1b1f` | Fallback ring 1.09:1 on Midnight, 1.04:1 on `surfaceContainer` — fails 1.4.11's 3:1 | `ringWidth: "3px"`, `ringColor: "#2EA7FF"` (Core Blue), `ringOffset: "2px"` | **Yes, as a token** | The baseline fails the 3:1 non-text floor on every surface. The candidate measures 7.19:1 on Midnight, 6.88:1 on `surfaceContainerLow`, 6.39:1, 5.73:1, 5.06:1 on `surfaceBright`, and at least 5.26:1 on the tinted overlays; 3 px clears 2.4.13's 2 px thickness floor, and the 2 px gap is what keeps the ring off a Core Blue fill it is 1.00:1 against. FaceTheory `v6.1.0` already reads `--stitch-focus-ring-*`, so the token reaches consumers with no framework change. |
+| d | Narrow display scale | No type-scale token (the typography tokens are three font stacks) | `h1` 36 px at the phone composition; longest heading word 161 px in a 280 px column (1.74× headroom; 62.5 px would still fit one word) | A reduced narrow display size | **No** | The narrow composition already fits: 320 px leaves a 280 px column and the widest heading word needs 161 px conservatively. A 400 % zoom of a 1280 px viewport is the same 320 px column, and the ≥ 1120 px size (4 rem) only applies where the column is ≥ 1072 px. Nothing overflows, so there is nothing to reduce. |
+
+## The adopted change
+
+`focus` is added to the base token set (and inherited by the Core, MCP and Auth
+variants through the base spread):
+
+```ts
+focus: {
+  ringWidth: "3px",
+  ringColor: brandCoreBlue, // #2EA7FF
+  ringOffset: "2px",
+}
+```
+
+- `ts/src/tokens/types.ts` gains `TheoryCloudFocusTokens` and an optional
+  `focus?` on `TheoryCloudTokenSet`, mirroring FaceTheory `v6.1.0`'s
+  `StitchFocusTokens`. The field is optional there, so this is additive for
+  consumer type imports: no exported name changes, nothing breaks.
+- `ts/scripts/verify-contrast.mjs` asserts the block exists, that
+  `ringWidth ≥ 3 px`, that `ringOffset ≥ 2 px`, and that `ringColor` reaches
+  3:1 on every ramp ground and on the 8 % and 12 % tinted overlays of each
+  surface's own `surfaceTint`.
+- Failing-first: the rule was added to the script in its own commit, where
+  `npm run check` fails with `no focus token block — FaceTheory's primitives
+  then fall back to a 2 px #1b1b1f ring, which measures 1.09:1 on #081226` for
+  each of the four token sets; the token commit turns it green.
+
+### Cascade
+
+Additive and forward-only. Consumers see the new ring only when they pin the
+release that carries it: `autheory` (`hub-admin-portal`), `theory-mcp-server`
+(`control-plane`) and the documentation site — which already ships 3 px Core
+Blue at a 2 px offset, so the token names what that stylesheet already does.
+No FaceTheory primitive change is required; the framework's CSS variables are
+already in `v6.1.0`. The three assertions FaceTheory's harness makes about the
+focus treatment are structural and stay satisfied.
+
+## Recorded, not adopted
+
+- `onError` Ice White on the error fill measures 2.86:1 — below the 3:1
+  large-text floor as well as the 4.5:1 body floor. Recorded in §11 and in
+  `verify-contrast.mjs` as an open token decision (THE-4019); error surfaces
+  carry text through `errorContainer` with `onErrorContainer` (13.74:1).
+- A blocked/explained control keeps full contrast (`--blocked` in FaceTheory
+  `v6.1.0`), while a genuinely inactive one may dim (`opacity: 0.62`). §11
+  states the rule; the pack ships no dimmed text colour, so a consumer has no
+  sanctioned token to mislabel as "disabled".
+
+## Appendix B — 2.2.0 vs v2.2.0-rc.8 token parity record
+
+# Release parity — `@theory-cloud/design` 2.2.0 against the `v2.2.0-rc.8` reference (THE-4021, parity half)
+
+**Question.** The portal pins the published release tarball
+`theory-cloud-design-2.2.0.tgz`; the brand boards were drawn against the
+`v2.2.0-rc.8` reference. Do the two carry the same tokens?
+
+**Answer: yes — token for token identical.** All 224 token leaves (four token
+sets) match, the compiled token modules are byte-identical, and the twelve
+brand assets are byte-identical. The only differences between the two tarballs
+are the `version` literal and the FaceTheory dev-dependency pin inside
+`package.json`, neither of which reaches `dist/`.
+
+This record closes the parity half of THE-4021 only. No release, tag, package
+publish or promotion is part of it; the release train that carries THE-4019 and
+THE-4020 follows after this branch merges to `staging`, on operator approvals,
+and THE-4021 stays open until that release is published.
+
+## What was compared
+
+| Side | Source | Identity |
+| --- | --- | --- |
+| Portal pin (release) | `theory-cloud-design-2.2.0.tgz` from GitHub Release `v2.2.0` | `sha256:b5213df6fb85394ac1a8a9f9836a2dac33bd3daa1c56bb23aa73ac02cf46e9a9`, 57,473 bytes, published 2026-11-18T02:17:59Z |
+| Boards' reference (prerelease) | `theory-cloud-design-2.2.0-rc.8.tgz` from GitHub Release `v2.2.0-rc.8` | `sha256:6c15aec0d92ea22e41b82c533ee1f17eb5392fbdefcaba4921104ec2aae0fa2f`, 57,479 bytes, published 2026-11-30T04:51:30Z |
+| Reference sources | tags in this repository: `v2.2.0` = `22c14c1a4d5b6f86e208834635221d19dc2a5661`, `v2.2.0-rc.8` = `3398a53b8885adfeff5fd588a23c750bebce1f0c` | read with `git show` only; no checkout |
+
+`v2.2.0-rc.8` was published twelve days **after** `v2.2.0`, as the prerelease
+track continuing on `premain` after the stable release. Both releases carry one
+asset — the tarball — and no `SHA256SUMS.txt`, no board or reference file:
+
+```
+v2.2.0       : [theory-cloud-design-2.2.0.tgz]           (57,473 bytes)
+v2.2.0-rc.8  : [theory-cloud-design-2.2.0-rc.8.tgz]      (57,479 bytes)
+```
+
+So the download was verified against the GitHub-attested asset digest
+(`gh api /repos/theory-cloud/theory-cloud-design/releases/tags/<tag>` →
+`assets[].digest`), which matched `shasum -a 256` of each downloaded tarball
+exactly, as listed above. Both tarballs were downloaded into a temp directory
+outside every repository and removed afterwards.
+
+## Method
+
+1. Extracted both tarballs and imported each `dist/tokens/index.js` directly,
+   so the comparison is over the compiled token objects a consumer receives.
+2. Flattened each of the four token sets (`base`, `core`, `mcp`, `auth`) to
+   leaf paths and compared them: **224 identical leaves, 0 differences**.
+3. Compared the tarball contents file by file: identical file lists (45 files
+   each, 12 of them assets), `diff -r` over `dist/assets` reports no
+   difference, and all six compiled token modules hash the same:
+
+| Module | sha256 (both tarballs) |
+| --- | --- |
+| `dist/tokens/index.js` | `fc3fe4211a8d93f1aea444270e0c3aa6d267dbdc27f9d5d08e1dec7f67d524c5` |
+| `dist/tokens/base.js` | `95a2f58bb06bd76a31872121f6d780e8a43cee2037abc6b82ca3adae023219de` |
+| `dist/tokens/core.js` | `7f3c67de1db31f5a0e432e23edefc93c4d38d7a4f53ca9749ee14d989f090ee1` |
+| `dist/tokens/mcp.js` | `bc83b6fdec5aa83fdbc1dd9cb048a4c2e734964652f53ae5a32033f94e380a66` |
+| `dist/tokens/auth.js` | `5b9ee22845944547dfb7e2201d9f99bd27239359368e15f8bd0ef522f41d63d3` |
+| `dist/tokens/types.js` | `aec28d631eea6465207d634df472014fdb1244c71659d40bcf44d4165812d1bb` |
+
+4. Grounded the reference in the repository: `git diff v2.2.0 v2.2.0-rc.8 -- ts/src`
+   is empty, so the token sources of the `v2.2.0-rc.8` tag are the same sources
+   as the `v2.2.0` tag's. Across all paths the two tags differ in ten files —
+   `.gitignore`, `.release-please-manifest.premain.json`, `CHANGELOG.md`,
+   `README.md`, `VERSION`, three `evidence/` records, and `ts/package.json`
+   with `ts/package-lock.json`. Nothing under `ts/src`, nothing under
+   `assets/`.
+
+## Token family parity
+
+| Family | Leaves per set | 2.2.0 | v2.2.0-rc.8 | Verdict |
+| --- | --- | --- | --- | --- |
+| `mode` | 1 | `dark` | `dark` | match |
+| `palette` | 47 | see the table below | identical | match |
+| `typography` | 3 | Geist display stack, Inter body stack, Inter label stack | identical | match |
+| `roundness` | 4 | `sm 2`, `md 4`, `lg 8`, `xl 14` | identical | match |
+| `spacing` | 1 | `baseUnit 4` | identical | match |
+
+Surface variants, both releases (each variant overrides only `palette`; the
+other four sections are the base's):
+
+| Set | Palette overrides against base |
+| --- | --- |
+| `core` | none |
+| `mcp` | `surfaceTint` `#7A5CFF` (Violet Signal), `inversePrimary` `#5A3FDB` |
+| `auth` | `surfaceTint` `#6F7D95` (Steel) |
+
+## Palette values (base set, identical in both releases)
+
+| Slot | Value | Slot | Value |
+| --- | --- | --- | --- |
+| `primary` | `#2EA7FF` | `secondary` | `#7A5CFF` |
+| `primaryContainer` | `#143B5C` | `secondaryContainer` | `#2C1F6B` |
+| `primaryFixed` | `#7FC7FF` | `secondaryFixed` | `#B6A4FF` |
+| `primaryFixedDim` | `#5CB5FF` | `secondaryFixedDim` | `#9B85FF` |
+| `onPrimary` | `#081226` | `onSecondary` | `#F4F8FF` |
+| `onPrimaryContainer` | `#F4F8FF` | `onSecondaryContainer` | `#F4F8FF` |
+| `onPrimaryFixed` | `#081226` | `onSecondaryFixed` | `#081226` |
+| `onPrimaryFixedVariant` | `#1C2433` | `onSecondaryFixedVariant` | `#1C2433` |
+| `inversePrimary` | `#1274BF` | `tertiary` | `#C9A96B` |
+| `surfaceTint` | `#2EA7FF` | `tertiaryContainer` | `#3B2F16` |
+| `tertiaryFixed` | `#E6D09A` | `tertiaryFixedDim` | `#D8BF85` |
+| `onTertiary` | `#081226` | `onTertiaryContainer` | `#F4F8FF` |
+| `onTertiaryFixed` | `#081226` | `onTertiaryFixedVariant` | `#1C2433` |
+| `background` | `#081226` | `surface` | `#081226` |
+| `surfaceBright` | `#1D2E5C` | `surfaceDim` | `#050A1A` |
+| `surfaceContainerLowest` | `#050A1A` | `surfaceContainerLow` | `#0B172D` |
+| `surfaceContainer` | `#111E38` | `surfaceContainerHigh` | `#17264A` |
+| `surfaceContainerHighest` | `#1D2E5C` | `surfaceVariant` | `#17264A` |
+| `inverseSurface` | `#F4F8FF` | `inverseOnSurface` | `#1C2433` |
+| `onBackground` | `#F4F8FF` | `onSurface` | `#F4F8FF` |
+| `onSurfaceVariant` | `#DCE6F5` | `outline` | `#6F7D95` |
+| `outlineVariant` | `#3B465C` | `error` | `#FF5A65` |
+| `errorContainer` | `#4A1720` | `onError` | `#F4F8FF` |
+| `onErrorContainer` | `#F4F8FF` | | |
+
+## Every difference between the two tarballs
+
+| Path | 2.2.0 | v2.2.0-rc.8 | Reaches a consumer? |
+| --- | --- | --- | --- |
+| `package.json` `version` | `"2.2.0"` | `"2.2.0-rc.8"` | Yes — it is the installed version string |
+| `package.json` `devDependencies["@theory-cloud/facetheory"]` | `…/download/v5.2.0/theory-cloud-facetheory-5.2.0.tgz` | `…/download/v5.3.1/theory-cloud-facetheory-5.3.1.tgz` | No — a dev-only validation input, not shipped in `dist/` |
+
+Those are the only two differences. No palette, typography, roundness or
+spacing value differs, and no asset differs.
+
+## Version literals on `staging` and at the release
+
+| Surface | Value on `origin/staging` (`597183a`) | Value at tag `v2.2.0` |
+| --- | --- | --- |
+| `VERSION` | `2.2.0 # x-release-please-version` | `2.2.0 # x-release-please-version` |
+| `.release-please-manifest.json` (stable) | `{"." : "2.2.0"}` | — |
+| `.release-please-manifest.premain.json` (prerelease) | `{"." : "2.2.0-rc.8"}` | — |
+| `ts/package.json` `version` | `2.2.0-rc.8` | `2.2.0` |
+| `ts/package-lock.json` `version` | `2.2.0-rc.8` | `2.2.0` |
+
+`staging` therefore carries the stable manifest at `2.2.0` and the prerelease
+track at `2.2.0-rc.8`: the prerelease lane is still on the rc.8 line after the
+stable 2.2.0 release, which is why the next release train from this branch will
+produce a new prerelease from `premain` before any new stable. These literals
+are release-please's to write on release (`releaseOnly` projection);
+they are recorded here, not edited.
+
+## Outcome
+
+- Parity confirmed: the portal's pinned `2.2.0` tarball carries exactly the
+  tokens and assets of the `v2.2.0-rc.8` reference. No consumer pin change is
+  needed for parity, and the boards' swatches stand for the pinned release.
+- The next release — carrying THE-4019 (contrast guidance and the executable
+  contrast contract) and THE-4020 (the `focus` token block) — runs
+  `staging → premain → main` on operator approvals after this branch merges to
+  `staging`. That release will add `focus` to each token set, which is the one
+  token difference consumers will see; no `premain` or `main` pull request and
+  no publish is opened by this work.
