@@ -6,13 +6,13 @@
         "ci"
       ],
       "cwd": "ts",
-      "durationSeconds": 1.254,
+      "durationSeconds": 0.346,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-18T01:48:13Z",
+      "finishedAt": "2026-12-23T15:25:51Z",
       "id": "install",
-      "inputsDigest": "sha256:bd7def5141860a6fbad6b17249fec14c7aa3d45a1a64bec98e10caeb78454502",
-      "startedAt": "2026-11-18T01:48:11Z"
+      "inputsDigest": "sha256:4f8201518a85723ee11f6793d50a6c36d87ba394e4d61b03da393ffba6d06fce",
+      "startedAt": "2026-12-23T15:25:51Z"
     },
     {
       "argv": [
@@ -21,13 +21,13 @@
         "check"
       ],
       "cwd": "ts",
-      "durationSeconds": 0.616,
+      "durationSeconds": 1.05,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-18T01:48:13Z",
+      "finishedAt": "2026-12-23T15:25:53Z",
       "id": "check",
-      "inputsDigest": "sha256:eec37ff528fe4112f64f4367d11b538fc57bd94b644c5a81681f19fedfaf75ae",
-      "startedAt": "2026-11-18T01:48:13Z"
+      "inputsDigest": "sha256:2f10bb97554fbffff96dea34cf2c3dab2eec49d593f23aeb7fa72949ce5a7971",
+      "startedAt": "2026-12-23T15:25:51Z"
     }
   ],
   "consumed": [],
@@ -49,26 +49,26 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-18T01:48:13Z",
+  "recordedAt": "2026-12-23T15:25:53Z",
   "releaseOnly": {
-    "digest": "sha256:bbe82eb2b5dcdfe95912e8eaed67fb63416fd09c329470b7eeb152791ef1fc47",
+    "digest": "sha256:d245871d11366cb4839de9faf930a1478e8f10d4ed01731f23a7460da4f0f78e",
     "fileCount": 7,
-    "normalizedDigest": "sha256:070809b5ddc4cafb5173e6b58840f33611b6dccf50cb702e253fcb9e585327ae",
-    "version": "2.1.9"
+    "normalizedDigest": "sha256:1d259fe2fcdeaf131d23c6c471c872f5dbf5389d1091f97ad799bef8d3fe2dde",
+    "version": "2.2.0-rc.8"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:1f584a0c0d88567deb7534fad73b2b3be8817bc3f8f3b624ec13359048dd3318",
-    "fileCount": 16,
+    "digest": "sha256:eb96142743db54854b53a1326f9163651b1113e58f8e973abf98ded5c193c665",
+    "fileCount": 17,
     "paths": [
       "ts/"
     ],
     "version": 1
   },
   "source": {
-    "digest": "sha256:f7514633d2241f4b4c4e3757c28d6816851eebc1370231f6bf72223be53b5bb1",
-    "fileCount": 50
+    "digest": "sha256:73917d65a77463da49c61d778c97023d677f92e56817fbf93808f60c493eb252",
+    "fileCount": 57
   },
   "verdict": "PASS"
 }

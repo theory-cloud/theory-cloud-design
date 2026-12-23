@@ -1,6 +1,6 @@
 {
   "name": "@theory-cloud/design",
-  "version": "2.2.0",
+  "version": "2.2.0-rc.9",
   "description": "Theory Cloud brand pack — populated design tokens (Core / MCP / Auth) and icon assets for FaceTheory-based applications.",
   "license": "UNLICENSED",
   "private": false,
@@ -57,12 +57,12 @@
     "build": "tsc && node scripts/copy-assets.mjs",
     "typecheck": "tsc --noEmit",
     "typecheck:facetheory": "tsc -p tsconfig.facetheory.json",
-    "check": "npm run typecheck && npm run typecheck:facetheory",
+    "check": "npm run build && npm run typecheck && npm run typecheck:facetheory && node scripts/verify-contrast.mjs",
     "clean": "rm -rf dist",
     "prepack": "npm run clean && npm run build"
   },
   "devDependencies": {
-    "@theory-cloud/facetheory": "https://github.com/theory-cloud/FaceTheory/releases/download/v5.2.0/theory-cloud-facetheory-5.2.0.tgz",
+    "@theory-cloud/facetheory": "https://github.com/theory-cloud/FaceTheory/releases/download/v6.1.0/theory-cloud-facetheory-6.1.0.tgz",
     "@types/node": "^24.19.0",
     "typescript": "^5.6.0"
   }
