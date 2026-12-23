@@ -7,12 +7,12 @@
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:729a7d074acaf641bb77eb3e0ffa41ba3ef65a5dfcf6182a07ef01bba8d006c1",
+      "digest": "sha256:eb96142743db54854b53a1326f9163651b1113e58f8e973abf98ded5c193c665",
       "gate": "checks",
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:415559940b7fdc9ec12f6168146d531f688f0340eda20c171cb5f98c6e2e686d",
+      "digest": "sha256:1d2158dc44093f9b6d1a226dcb624b203c9d4e480c47199df3dd4325cd56bc32",
       "gate": "package",
       "profile": "linux-arm64"
     },
@@ -22,7 +22,7 @@
       "profile": "linux-arm64"
     },
     {
-      "digest": "sha256:3590881541ade5015db537cee5b8a62d553550762ede258134795bb8d59b622f",
+      "digest": "sha256:ae434b2621e235b1867dbf9817a1c93894bcdbdacce02fa81be5a677ebeff335",
       "gate": "cleanup-safety",
       "profile": "linux-arm64"
     },
@@ -50,26 +50,26 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-12-08T10:58:44Z",
+  "recordedAt": "2026-12-23T15:25:54Z",
   "releaseOnly": {
-    "digest": "sha256:f0ba1cbb2042634443dd905637ed7368a109542cffc4598ec5004a27ba9c4f0d",
+    "digest": "sha256:d245871d11366cb4839de9faf930a1478e8f10d4ed01731f23a7460da4f0f78e",
     "fileCount": 7,
-    "normalizedDigest": "sha256:981ca187f34868e818d92af4e49ae8818d408c3f60b927f401ca6185987a4e71",
+    "normalizedDigest": "sha256:1d259fe2fcdeaf131d23c6c471c872f5dbf5389d1091f97ad799bef8d3fe2dde",
     "version": "2.2.0-rc.8"
   },
   "reviews": [],
   "schemaVersion": 1,
   "scope": {
-    "digest": "sha256:3423af683f09685ae13fa7c68181af4e3af42557a411d7684fe80c9d8b181078",
-    "fileCount": 61,
+    "digest": "sha256:561970a261de6c863755218f014575cbda43594af110b3bcdde96e0482608843",
+    "fileCount": 64,
     "paths": [
       "**"
     ],
     "version": 1
   },
   "source": {
-    "digest": "sha256:63ad54de4f7326e239586bc52a4ec3a26b951beb118ddbf155454e92c414f37b",
-    "fileCount": 54
+    "digest": "sha256:73917d65a77463da49c61d778c97023d677f92e56817fbf93808f60c493eb252",
+    "fileCount": 57
   },
   "verdict": "PASS"
 }

@@ -5,13 +5,13 @@
         "python3",
         "scripts/build-assets.py"
       ],
-      "durationSeconds": 0.112,
+      "durationSeconds": 0.113,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-16T04:02:49Z",
+      "finishedAt": "2026-12-23T15:25:51Z",
       "id": "raster-rebuild",
       "inputsDigest": "sha256:39fb65c355d674262a8f7ce512780d903eabba7cee37ef47c19ce07d7232371c",
-      "startedAt": "2026-11-16T04:02:49Z"
+      "startedAt": "2026-12-23T15:25:51Z"
     },
     {
       "argv": [
@@ -24,10 +24,10 @@
       "durationSeconds": 0.001,
       "executed": true,
       "exitCode": 0,
-      "finishedAt": "2026-11-16T04:02:49Z",
+      "finishedAt": "2026-12-23T15:25:51Z",
       "id": "raster-drift",
       "inputsDigest": "sha256:8337dde89358e68e9cdbbe6cd6c02919abcf9940dff442d1d879939b82372c85",
-      "startedAt": "2026-11-16T04:02:49Z"
+      "startedAt": "2026-12-23T15:25:51Z"
     }
   ],
   "consumed": [],
@@ -49,12 +49,12 @@
   },
   "profile": "linux-arm64",
   "reason": "",
-  "recordedAt": "2026-11-16T04:02:49Z",
+  "recordedAt": "2026-12-23T15:25:51Z",
   "releaseOnly": {
-    "digest": "sha256:c7c64e61c9be26a47080456d567975b7694f804901ced46875a1b3ec29d57c5a",
+    "digest": "sha256:d245871d11366cb4839de9faf930a1478e8f10d4ed01731f23a7460da4f0f78e",
     "fileCount": 7,
-    "normalizedDigest": "sha256:9a323d6c9934430e2cd173e7515bcb5350df14e4c2d913ce4445d5e95dcfffaf",
-    "version": "2.1.9"
+    "normalizedDigest": "sha256:1d259fe2fcdeaf131d23c6c471c872f5dbf5389d1091f97ad799bef8d3fe2dde",
+    "version": "2.2.0-rc.8"
   },
   "reviews": [],
   "schemaVersion": 1,
@@ -69,8 +69,8 @@
     "version": 1
   },
   "source": {
-    "digest": "sha256:8a9a55ef01eccb3eb1381d309364834975bbe052da96b123c7af9e433c9fff23",
-    "fileCount": 50
+    "digest": "sha256:73917d65a77463da49c61d778c97023d677f92e56817fbf93808f60c493eb252",
+    "fileCount": 57
   },
   "verdict": "PASS"
 }
